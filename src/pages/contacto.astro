@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE, FORM_ENDPOINT } from '../data/site.js';
+import { SITE, LEGAL, FORM_ENDPOINT } from '../data/site.js';
 import { SERVICES } from '../data/services.js';
 ---
 <Base title="Contacto" description="Escríbenos o llámanos: +52 668 139 01 01. Almodóvar Consultores, Guadalajara, Jalisco.">
@@ -25,6 +25,7 @@ import { SERVICES } from '../data/services.js';
         <select id="servicio" name="servicio"><option value="Todavía no sé">Todavía no sé por dónde empezar</option>{SERVICES.map((s) => <option value={s.title} data-slug={s.slug}>{s.title}</option>)}</select></div>
       <div class="f full"><label for="mensaje">Cuéntanos de tu operación</label><textarea id="mensaje" name="mensaje" rows="5" required maxlength="3000"></textarea></div>
       <div class="hp" aria-hidden="true"><label>No llenar<input name="sitio" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="full privacidad">{LEGAL.responsable}, con domicilio en {LEGAL.domicilio}, usa los datos de este formulario solo para responderte, preparar una propuesta si la pides y dar seguimiento. No pedimos datos sensibles. Para limitar su uso, escribe a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Consulta el <a href="/aviso-de-privacidad">aviso de privacidad completo</a>.</p>
       <div class="full send"><button class="btn big" type="submit">Enviar mensaje</button></div>
       <div class="full estado" role="status" tabindex="-1"></div>
     </form>
