@@ -2,8 +2,9 @@
 export const SITE = {
   name: 'Almodóvar Consultores',
   tagline: 'Transformamos tu operación hoy',
-  phone: '+52 668 139 01 01',
-  phoneHref: 'tel:+526681390101',
+  phone: '668 139 01 01',
+  phoneIntl: '+52 668 139 01 01', // para buscadores
+  whatsapp: 'https://wa.me/526681390101', // lleva 52 para que WhatsApp abra la conversación
   email: 'asesoria@almodovarconsultores.com',
   city: 'Guadalajara, Jalisco',
   instagram: 'https://www.instagram.com/almodovarconsultores',

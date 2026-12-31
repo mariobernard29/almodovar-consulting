@@ -1,4 +1,5 @@
 ---
+import Dato from './Dato.astro';
 import { SITE } from '../data/site.js';
 const { title = 'Cuéntanos cómo trabaja hoy tu operación.', text = 'Con una primera conversación basta para saber por dónde conviene empezar.', href = '/contacto' } = Astro.props;
 ---
@@ -6,7 +7,7 @@ const { title = 'Cuéntanos cómo trabaja hoy tu operación.', text = 'Con una p
   <div class="wrap cta-in">
     <div class="cta-copy">
       <h2>{title}</h2><p>{text}</p>
-      <div class="acts"><a class="btn big" href={href}>Escríbenos</a><a class="link" href={SITE.phoneHref}>{SITE.phone}</a></div>
+      <div class="acts"><a class="btn big" href={href}>Escríbenos</a><a class="link" href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a></div>
     </div>
     <img class="cta-bot" src="/img/robot-cajas.webp" alt="Robot de almacén con la marca Almodóvar Consultores cargando cajas" loading="lazy" width="768" height="1200" />
   </div>

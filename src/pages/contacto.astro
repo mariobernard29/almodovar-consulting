@@ -1,16 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Dato from '../components/Dato.astro';
 import { SITE, LEGAL, FORM_ENDPOINT } from '../data/site.js';
 import { SERVICES } from '../data/services.js';
 ---
-<Base title="Contacto" description="Escríbenos o llámanos: +52 668 139 01 01. Almodóvar Consultores, Guadalajara, Jalisco.">
+<Base title="Contacto" description="Escríbenos por WhatsApp al 668 139 01 01 o desde el formulario. Almodóvar Consultores, Guadalajara, Jalisco.">
   <section class="wrap contacto">
     <div class="con-side">
       <h1>Platiquemos de tu operación</h1>
       <p>Cuéntanos qué te preocupa hoy. No hace falta tener los datos listos, para eso estamos.</p>
       <address>
-        <a href={SITE.phoneHref}><small>Teléfono</small>{SITE.phone}</a>
-        <a href={`mailto:${SITE.email}`}><small>Correo</small>{SITE.email}</a>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener"><small>WhatsApp</small><Dato tipo="whatsapp">{SITE.phone}</Dato></a>
+        <a href={`mailto:${SITE.email}`}><small>Correo</small><Dato tipo="correo">{SITE.email}</Dato></a>
         <a href={SITE.instagram} target="_blank" rel="noopener"><small>Instagram</small>@almodovarconsultores</a>
         <span><small>Ubicación</small>{SITE.city}</span>
       </address>

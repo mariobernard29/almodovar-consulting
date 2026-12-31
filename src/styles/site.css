@@ -18,6 +18,7 @@ ul, ol { list-style: none; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 address { font-style: normal; }
+.dato { display: inline-flex; vertical-align: top; align-items: center; gap: 10px; } .dato svg { flex: none; width: 1.15em; height: 1.15em; } .foot address .dato, .foot address .dato span { padding: 0; }
 h1, h2 { font: 600 1em/1.12 var(--disp); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
 h1 { font-size: clamp(2.24rem, 4.82vw, 4.64rem); }
 h2 { font-size: clamp(1.72rem, 3.18vw, 3.01rem); }

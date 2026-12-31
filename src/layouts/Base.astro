@@ -3,13 +3,14 @@ import '@fontsource/poppins/latin-600.css';
 import '@fontsource-variable/hanken-grotesk';
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
+import Dato from '../components/Dato.astro';
 import { SITE, NAV } from '../data/site.js';
 import { SERVICES } from '../data/services.js';
 const { title, description, over = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: logística, almacenes y supply chain para empresas`;
 const url = new URL(path, Astro.site);
-const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: Astro.site, telephone: SITE.phone, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Guadalajara', addressRegion: 'Jalisco', addressCountry: 'MX' }, sameAs: [SITE.instagram] };
+const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: Astro.site, telephone: SITE.phoneIntl, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Guadalajara', addressRegion: 'Jalisco', addressCountry: 'MX' }, sameAs: [SITE.instagram] };
 ---
 <!doctype html>
 <html lang="es-MX">
@@ -46,7 +47,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', n
       <div class="foot-brand"><Logo class="foot-logo" /><p>{SITE.tagline}.</p></div>
       <nav aria-label="Servicios"><h2>Servicios</h2>{SERVICES.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}</nav>
       <nav aria-label="Sitio"><h2>Firma</h2><a href="/nosotros">Nosotros</a><a href="/conceptos">Conceptos</a><a href="/contacto">Contacto</a><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a></nav>
-      <address><h2>Contacto</h2><a href={SITE.phoneHref}>{SITE.phone}</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a><span>{SITE.city}</span></address>
+      <address><h2>Contacto</h2><a href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a><a href={`mailto:${SITE.email}`}><Dato tipo="correo">{SITE.email}</Dato></a><span>{SITE.city}</span></address>
     </div>
     <p class="wrap legal">© {new Date().getFullYear()} {SITE.name} <a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
   </footer>
