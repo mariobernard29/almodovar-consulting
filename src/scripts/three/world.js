@@ -2,11 +2,14 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { Kit, M, C, mat4, scatter } from './kit.js';
 import * as Mo from './models.js';
+import { uT, weather, makeSky, makeSea } from './surface.js';
+import { makePipeline } from './pipeline.js';
+import { person, stroll, gulls, tug, flag } from './life.js';
 
 /* Tomas de cámara. shift: desplaza la escena (fracción del ancho) para dejar sitio al texto;
    my: desplazamiento vertical en pantallas verticales. */
 export const SHOTS = {
-  hero: { pos: [-52, 17, 104], at: [4, 20.5, 0], fov: 34, shift: 0.2, my: 0.16, md: 1.5, span: 78, fog: [135, 340] },
+  hero: { pos: [-54, 19, 112], at: [4, 17.6, 0], fov: 34, shift: 0.2, my: 0.16, md: 1.5, span: 78, fog: [135, 340] },
   puerto: { pos: [-30, 24, 46], at: [1, 12, -3], fov: 38, shift: 0.17, my: 0.17, md: 1.35, span: 52, fog: [90, 270] },
   ruta: { pos: [82, 5.6, 6], at: [64, 3.4, -13], fov: 36, shift: 0.13, my: 0.16, md: 1.15, span: 40, fog: [60, 230] },
   almacen: { pos: [88, 4.7, -20.8], at: [98, 1.1, -34], fov: 42, shift: 0.12, my: 0.12, md: 1.22, span: 24, fog: [70, 200] },
@@ -34,27 +37,6 @@ function makeEnv(renderer) {
   return t;
 }
 
-function makeSea(uniforms) {
-  const m = new THREE.MeshStandardMaterial({ color: 0x3f7371, roughness: 0.16, metalness: 0.05 });
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uT = uniforms.uT;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>
-varying vec3 vW; uniform float uT;
-vec2 wv(vec2 p, vec2 d, float f, float s){ return d*f*cos(dot(p,d)*f+uT*s); }`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-{ vec2 p=vW.xz; p+=vec2(sin(p.y*.13+uT*.2),cos(p.x*.11-uT*.17))*2.2; vec2 g=vec2(0.);
-g+=wv(p,vec2(.8,.6),.32,.7)*.16; g+=wv(p,vec2(-.5,.86),.55,.9)*.1; g+=wv(p,vec2(.97,-.24),.9,1.2)*.07;
-g+=wv(p,vec2(.3,.95),1.7,1.7)*.03; g+=wv(p,vec2(-.88,.47),2.6,2.1)*.018;
-g*=exp(-length(vW-cameraPosition)*.007);
-normal=normalize((viewMatrix*vec4(normalize(vec3(-g.x,1.,-g.y)),0.)).xyz); }`);
-  };
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), m);
-  sea.position.y = -2.4; sea.receiveShadow = true;
-  return sea;
-}
-
 function makeLand() {
   const g = new THREE.Group(), X = 56, R = 9;
   const s = new THREE.Shape();
@@ -70,7 +52,9 @@ function makeLand() {
   for (const z of [-6, -14]) k.box(700, 0.02, 0.16, M.line, 100, 0.04, z);
   for (let x = -120; x < 300; x += 6) k.box(2.8, 0.02, 0.16, M.line, x, 0.04, -9);
   k.box(26, 0.03, 6, M.floor, 62, 0, -17.6, 0); k.box(26, 0.02, 0.14, M.kraft, 62, 0.03, -20.4);
-  g.add(k.build());
+  // jardines
+  for (const [x, z, w, d] of [[60, -26, 24, 9], [60, 2.5, 20, 9], [-60, -62, 330, 16], [138, -25, 34, 12], [146, 8, 180, 26], [152, -46, 26, 12], [192, -50, 20, 18], [206, -27, 60, 10], [140, -62, 20, 14]]) k.box(w, 0.09, d, M.grass, x, 0, z, 0.04);
+  g.add(k.build(), Mo.backdrop());
   return g;
 }
 
@@ -85,16 +69,18 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(C.sky);
+  renderer.setClearColor(C.sky);
+  const sky = makeSky(); scene.add(sky);
   scene.fog = new THREE.Fog(C.sky, 100, 300);
-  scene.environment = makeEnv(renderer); scene.environmentIntensity = 0.62;
-  const sun = new THREE.DirectionalLight(0xfff6ea, 2.6);
+  scene.environment = makeEnv(renderer); scene.environmentIntensity = 0.66;
+  const sun = new THREE.DirectionalLight(0xfff0dc, 3.0);
   sun.castShadow = true; sun.shadow.mapSize.set(small ? 1536 : 2048, small ? 1536 : 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 3;
   scene.add(sun, sun.target);
   const sunDir = new THREE.Vector3(-0.5, 0.95, 0.78).normalize();
 
-  const uniforms = { uT: { value: 0 } };
-  scene.add(makeSea(uniforms), makeLand());
+  const sea = makeSea(!small); scene.add(sea.mesh, makeLand());
+  const pipe = small ? null : makePipeline(renderer);
+  let level = small ? 0 : 2; // 2: reflejo + sombras de contacto, 1: sin reflejo, 0: directo
 
   /* --- Puerto --- */
   const boat = Mo.ship(); boat.position.set(0, 0, 11.5); scene.add(boat);
@@ -182,24 +168,55 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
   { const k = new Kit(); k.box(60, 0.05, 5.5, M.asphalt, 172, 0, -35.2); k.box(60, 0.14, 2.2, M.quay, 172, 0, -38.4, 0.03);
     k.box(1.6, 0.07, 1.5, M.steel, 172.1, 0.0, -35.2); scene.add(k.build()); }
   const trees = [[50, -23.5], [56, -25], [63, -23.6], [70, -25], [75.5, -22.5], [46, -4.4], [120, -20], [126, -23], [133, -19.6], [140, -22], [152, -22], [186, -32], [191, -38], [161, -44], [157, -40], [195, -31], [148, -28], [112, 3.6], [55, -30], [66, -33], [72, -40]];
-  scene.add(scatter(Mo.tree(), trees.map(([x, z], i) => mat4(x, 0, z, i * 1.3, 1.15 + ((i * 37) % 10) / 13))));
+  const farTrees = [];
+  for (let i = 0; i < 34; i++) farTrees.push([-190 + i * 7.6 + ((i * 37) % 5), -58 - ((i * 23) % 9)]);
+  for (const x of [128, 139, 151, 163, 176, 190, 205]) farTrees.push([x, 2.5 + (x % 4)]);
+  const plant = (proto, list) => { const g = scatter(proto, list.map(([x, z], i) => mat4(x, 0, z, i * 1.3, 1.15 + ((i * 37) % 10) / 13))); scene.add(g); return g; };
+  const near = plant(Mo.tree(small ? 2 : 3), trees); const farT = plant(Mo.tree(1), farTrees); farT.children.forEach((m) => { m.castShadow = false; });
 
-  scene.traverse((o) => { if (o.isMesh) o.frustumCulled = !o.isInstancedMesh || o.count > 1; });
+  /* --- Vida: personas, gaviotas, remolcador, banderas --- */
+  const crew = [
+    [{ vest: M.kraft, tablet: true }, { a: [14, -20.6], face: 2.6 }], [{ vest: M.mint, helmet: M.kraft }, { a: [16.5, -21.4], b: [36, -21.4], wait: 4 }], [{ vest: M.kraft }, { a: [-12, -20.4], b: [-30, -20.4], off: 9 }],
+    [{ vest: M.kraft, tablet: true }, { a: [70.4, -14.9], face: 2.5 }], [{ vest: M.mint, helmet: M.kraft }, { a: [71.6, -15.9], face: -1.2 }], [{ vest: M.kraft }, { a: [57, -14.8], b: [68, -14.8], wait: 2.5, off: 5 }],
+    [{ vest: M.kraft, tablet: true }, { a: [102.4, -39.9, 0.06], b: [106.6, -39.9, 0.06], wait: 6, speed: 0.8 }], [{ vest: M.mint, helmet: M.kraft }, { a: [106.3, -25.4, 0.06], face: -0.5 }], [{ vest: M.kraft }, { a: [86, -37, 0.06], b: [86, -26, 0.06], wait: 4, off: 3 }],
+    [{ vest: M.teal, helmet: null }, { a: [177.3, -38.4, 0.14], face: -0.9 }], [{ vest: M.mint, helmet: null, legs: M.taupe }, { a: [181, -37.8, 0.14], b: [200, -37.8, 0.14], wait: 2 }], [{ vest: M.sage, helmet: null }, { a: [166, -38.6, 0.14], b: [146, -38.6, 0.14], off: 11, wait: 3 }],
+  ].map(([o, path]) => { const p = person(o); scene.add(p.group); return { p, path }; });
+  const birds = gulls(small ? 6 : 10); scene.add(birds);
+  const tg = tug(); scene.add(tg);
+  const f1 = flag(M.kraft); f1.position.set(-39.85, 11.8, 0); boat.add(f1);
+  const f2 = flag(M.sage, 2.4, 1.5); f2.position.set(37, 9, 0); boat.add(f2);
+  { const k = new Kit(); k.cyl(0.08, 5.4, M.white, 37, 7.2, 0, 'y', 8); boat.add(k.build()); }
+  const blink = new THREE.MeshStandardMaterial({ color: 0xffc27a, emissive: 0xff9a3c });
+  const dot = (parent, r, x, y, z) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, r * 2.1, 14), blink); m.position.set(x, y, z); parent.add(m); };
+  dot(fk.group, 0.085, -0.75, 2.34, 0.3); dot(cr.group, 0.35, 0, cr.H + 14.8, -5); dot(cr.group, 0.3, 0, cr.H + 4.6, 24);
+  const brake = trucks.map((t) => { const m = new THREE.MeshStandardMaterial({ color: 0xb5533f, emissive: 0xff3a1a, emissiveIntensity: 0 }); for (const z of [-0.9, 0.9]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.44), m); b.position.set(-6.21, 0.93, z); t.group.add(b); } return m; });
+  birds.traverse((o) => { o.castShadow = o.isMesh; });
+  weather(scene);
+
+  scene.traverse((o) => { if (o.isMesh && o !== sky) o.frustumCulled = !o.isInstancedMesh || o.count > 1; });
 
   /* --- Actualización por tiempo --- */
   const tmp = new THREE.Vector3();
   function tick(t) {
-    uniforms.uT.value = t;
-    boat.position.y = Math.sin(t * 0.6) * 0.09; boat.rotation.x = Math.sin(t * 0.45) * 0.004;
+    uT.value = t;
+    boat.position.y = Math.sin(t * 0.6) * 0.12; boat.rotation.x = Math.sin(t * 0.45) * 0.006; boat.rotation.z = Math.sin(t * 0.33) * 0.0022;
+    birds.userData.tick(t); f1.userData.tick(t); f2.userData.tick(t + 2);
+    for (const { p, path } of crew) stroll(p, t, path);
+    blink.emissiveIntensity = 0.3 + 3.2 * Math.max(0, Math.sin(t * 5.5)) ** 4;
+    { const a = t * 0.052 + 3.6, x = -14 + Math.cos(a) * 34, z = 40 + Math.sin(a) * 7, dx = -Math.sin(a) * 34, dz = Math.cos(a) * 7, l = Math.hypot(dx, dz);
+      tg.position.set(x, -2.05 + Math.sin(t * 1.1) * 0.12, z); tg.rotation.set(Math.sin(t * 1.3) * 0.035, Math.atan2(-dz, dx), Math.sin(t * 0.9) * 0.025); sea.U.uTug.value.set(x, z, dx / l, dz / l); }
     // grúa
     const n = Math.floor(t / P); ctl.time(t % P);
-    cr.trolley.position.z = cs.z; cr.spreader.position.set(0, cs.y, cs.z);
-    for (const c of cr.cables) { const l = cr.H + 0.6 - cs.y - 0.8; c.scale.y = l; c.position.set(c.userData.x, cs.y + 0.8 + l / 2, cs.z + c.userData.z); }
-    hung.visible = cs.carry > 0.5; hung.position.set(0, cs.y - Mo.CH, cs.z); hungMat.color.copy(tones[n % tones.length]);
+    cr.trolley.position.z = cs.z;
+    // la carga se balancea como péndulo según el largo del cable
+    const cl = cr.H - cs.y, sw = 0.016 * Math.sin(t * 1.45) * Math.min(1, cl / 12) * (cs.y > 6.5 ? 1 : Math.max(0, (cs.y - 4) / 2.5)), sz = cs.z + sw * cl, tw2 = Math.sin(t * 0.7) * 0.012 * (cs.y > 8 ? 1 : 0);
+    cr.spreader.position.set(0, cs.y, sz); cr.spreader.rotation.set(sw, tw2, 0);
+    for (const c of cr.cables) { const l = cr.H + 0.6 - cs.y - 0.8; c.scale.y = l; c.position.set(c.userData.x, cs.y + 0.8 + l / 2, (cs.z + sz) / 2 + c.userData.z); c.rotation.x = -sw; }
+    hung.visible = cs.carry > 0.5; hung.position.set(0, cs.y - Mo.CH, sz); hung.rotation.set(sw, tw2, 0); hungMat.color.copy(tones[n % tones.length]);
     // camiones: descargan en t%P = 12.8
     for (const tr of trucks) {
       const c = (t + (tr.i ? P : 0)) % (2 * P), x = truckX(c), k = Math.floor((t + (tr.i ? P : 0)) / (2 * P)) * 2 - (tr.i ? 1 : 0);
-      tr.group.position.set(x, 0, -11.4); tr.wheels.forEach((w) => (w.rotation.z = -x / tr.r));
+      const v = (truckX(Math.min(2 * P - 0.01, c + 0.1)) - x) / 0.1; tr.group.position.set(x, Math.sin(x * 1.9) * 0.018 * Math.min(1, v / 5), -11.4); tr.group.rotation.z = c < ARR ? -0.004 * Math.min(1, v / 8) : 0.003 * Math.min(1, v / 6) * (c < DEP + 4 ? 1 : 0); brake[tr.i].emissiveIntensity = c > ARR - 6 && c < DEP ? 2.2 : 0; tr.wheels.forEach((w) => (w.rotation.z = -x / tr.r));
       tr.cargo.visible = c >= 12.8; tr.cargoMat.color.copy(tones[((k % tones.length) + tones.length) % tones.length]);
     }
     // montacargas
@@ -223,11 +240,11 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
   }
 
   /* --- Cámara --- */
-  const cam = new THREE.PerspectiveCamera(34, 1, 0.5, 700);
+  const cam = new THREE.PerspectiveCamera(34, 1, 0.9, 720);
   const S = shots.map((n) => SHOTS[n]);
   const vec = (k) => S.map((s) => new THREE.Vector3(...s[k]));
   const pPos = vec('pos'), pAt = vec('at');
-  let W = 1, H = 1, prog = 0, target = 0; const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  let span = 60, seaOn = true, W = 1, H = 1, prog = 0, target = 0; const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
   const pos = new THREE.Vector3(), at = new THREE.Vector3(), side = new THREE.Vector3();
   function place(p) {
     const i = Math.min(Math.floor(p), S.length - 1), j = Math.min(i + 1, S.length - 1), u = smootherstep(p - i, 0, 1);
@@ -245,22 +262,35 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
     const sp = g('span'), sc = sun.shadow.camera;
     sun.target.position.copy(at); sun.position.copy(at).addScaledVector(sunDir, 120); sun.target.updateMatrixWorld();
     if (Math.abs(sc.right - sp) > 0.05) { sc.left = -sp; sc.right = sp; sc.top = sp; sc.bottom = -sp; sc.near = 10; sc.far = 260; sc.updateProjectionMatrix(); }
-    sun.shadow.radius = lerp(4, 2, clamp(sp / 80, 0, 1));
+    sun.shadow.radius = lerp(4, 2, clamp(sp / 80, 0, 1)); sky.position.copy(cam.position); span = sp; seaOn = at.x < 50;
   }
   function resize() {
-    W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; renderer.setSize(W, H, false);
+    W = canvas.clientWidth || 1; H = canvas.clientHeight || 1; renderer.setSize(W, H, false); pipe?.resize(); sea.resize(W, H);
   }
   new ResizeObserver(() => { resize(); if (reduced) draw(); }).observe(canvas);
   resize();
 
+  const inland = [wh, rk, rk2, cv, fk.group, load, sh, tw, vn.group, rb.group, near, farT, parked.group, ...crew.map((c) => c.p.group)];
+  renderer.shadowMap.autoUpdate = false; let frame = 0;
   let time = 5.2, last = 0, on = false, raf = 0, slow = 0;
-  function draw() { tick(time); place(prog); renderer.render(scene, cam); }
+  function draw() {
+    tick(time); place(prog); cam.updateMatrixWorld();
+    frame++;
+    renderer.shadowMap.needsUpdate = reduced || (frame & 1) === 1 || frame < 3;
+    if (level > 1 && seaOn) {
+      // el reflejo se alterna con las sombras y omite lo que nunca se refleja en el agua
+      if (reduced || (frame & 1) === 0 || frame < 3) { inland.forEach((o) => { o.visible = false; }); sea.reflect(renderer, scene, cam); inland.forEach((o) => { o.visible = true; }); }
+    } else sea.off();
+    renderer.setRenderTarget(null);
+    if (level > 0) pipe.render(scene, cam, clamp(span * 0.035, 0.6, 2.6)); else renderer.render(scene, cam);
+  }
   function loop(now) {
     raf = on ? requestAnimationFrame(loop) : 0;
     const raw = (now - last) / 1000, dt = Math.min(0.05, raw || 0); last = now;
     // si el equipo va justo, baja la resolución antes que los cuadros
-    slow = raw > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);
-    if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - 0.3); renderer.setPixelRatio(dpr); resize(); slow = 0; }
+    slow = raw > 0.0225 && raw < 0.25 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow > 40 && level > 0) { level--; slow = 0; }
+    else if (slow > 40 && dpr > 1) { dpr = Math.max(1, dpr - 0.3); renderer.setPixelRatio(dpr); resize(); slow = 0; }
     time += dt; prog += (target - prog) * (1 - Math.exp(-dt * 5.5));
     ptr.x += (ptr.tx - ptr.x) * 0.05; ptr.y += (ptr.ty - ptr.y) * 0.05;
     draw();
@@ -270,7 +300,7 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
     play() { if (on || reduced) return; on = true; last = performance.now(); raf = requestAnimationFrame(loop); },
     pause() { on = false; cancelAnimationFrame(raf); },
     snap(t, p) { time = t; prog = target = p; draw(); },
-    info: renderer.info,
+    info: renderer.info, get level() { return level; }, set level(v) { level = v; },
   };
   if (!reduced && matchMedia('(hover:hover)').matches) addEventListener('pointermove', (e) => { ptr.tx = (e.clientX / innerWidth) * 2 - 1; ptr.ty = 1 - (e.clientY / innerHeight) * 2; }, { passive: true });
   new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? api.play() : api.pause())).observe(canvas);

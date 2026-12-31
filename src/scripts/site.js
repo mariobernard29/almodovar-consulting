@@ -14,6 +14,10 @@ matchMedia('(min-width: 821px)').addEventListener('change', () => toggle(false))
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.35 });
 document.querySelectorAll('[data-reveal],[data-boxes],.foot-logo').forEach((el) => io.observe(el));
 
+// las fotos recortadas por la animación no cuentan como visibles para la carga diferida: se piden antes de llegar
+const pre = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.querySelector('img').loading = 'eager'; pre.unobserve(e.target); } }), { rootMargin: '1200px 0px' });
+document.querySelectorAll('[data-reveal]').forEach((el) => el.querySelector('img') && pre.observe(el));
+
 gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   document.querySelectorAll('[data-par]').forEach((img) => gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: img.parentElement, scrub: true } }));
   document.querySelectorAll('[data-slide]').forEach((el) => gsap.fromTo(el, { xPercent: 38 * el.dataset.slide }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: el.closest('section'), start: 'top 95%', end: 'center 52%', scrub: 0.6 } }));

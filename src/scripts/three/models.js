@@ -105,7 +105,7 @@ export function ship() {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
     return g;
   };
-  const hull = M.green.clone(); hull.side = THREE.DoubleSide; hull.roughness = 0.38;
+  const hull = M.green.clone(); hull.side = THREE.DoubleSide; hull.roughness = 0.38; hull.userData.hull = true;
   const boot = M.taupe.clone(); boot.side = THREE.DoubleSide;
   const k = new Kit();
   for (const s of [1, -1]) {
@@ -287,7 +287,7 @@ export function forklift() {
     k.box(0.1, 0.13, 0.13, M.light, 0.36, 1.98, z * 0.47, 0.03);
   }
   for (let i = 0; i < 7; i++) k.box(0.06, 0.06, 0.94, M.dark, -0.86 + i * 0.19, 2.18, 0);
-  k.cyl(0.07, 0.14, M.kraft, -0.75, 2.32, 0.3, 'y', 14); // torreta
+  k.cyl(0.1, 0.05, M.dark, -0.75, 2.26, 0.3, 'y', 14); // base de torreta
   k.box(0.52, 0.14, 0.52, M.dark, -0.42, 1.1, 0, 0.05); k.box(0.13, 0.55, 0.5, M.dark, -0.7, 1.18, 0, 0.05, [0, 0, 0.12]);
   k.beam([0.42, 0.75, 0], [0.24, 1.28, 0], 0.05, M.dark); k.add(new THREE.TorusGeometry(0.15, 0.022, 8, 22), M.dark, 0.22, 1.3, 0, 0, Math.PI / 2, 0);
   // operador
@@ -367,11 +367,35 @@ export function robot() {
 }
 
 /* ---------- Entorno ---------- */
-export function tree() {
-  const k = new Kit();
-  k.cyl(0.12, 1.5, M.taupe, 0, 0.75, 0, 'y', 8);
-  const bl = (r, x, y, z, m) => k.add(new THREE.IcosahedronGeometry(r, 3), m, x, y, z);
-  bl(1.05, 0, 2.3, 0, M.leaf); bl(0.75, 0.6, 2.0, 0.3, M.leafB); bl(0.7, -0.55, 2.05, -0.2, M.leaf); bl(0.6, 0.05, 3.05, 0.1, M.leafB);
+// copa: racimos facetados con relieve, para que se lea como follaje y no como esferas
+function clump(r, seed, detail) {
+  const g = new THREE.IcosahedronGeometry(r, detail), p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i); const q = v.clone().divideScalar(r);
+    const n = Math.sin(q.x * 9 + seed) * Math.sin(q.y * 8 + seed * 2.1) * Math.sin(q.z * 9.5 - seed) + 0.6 * Math.sin(q.x * 19 - seed) * Math.sin(q.y * 21) * Math.sin(q.z * 18 + seed);
+    v.multiplyScalar(1 + n * 0.2); p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals(); return g;
+}
+export function tree(detail = 4) {
+  const k = new Kit(), r = seeded(17);
+  k.cyl(0.14, 1.7, M.taupe, 0, 0.85, 0, 'y', 10, 0.09);
+  for (let i = 0; i < 4; i++) { const a = i * 1.7; k.beam([0, 1.25, 0], [Math.cos(a) * 0.6, 2.1, Math.sin(a) * 0.6], 0.07, M.taupe, true); }
+  k.add(clump(0.95, 1, detail), M.leaf, 0, 2.55, 0);
+  for (let i = 0; i < 9; i++) { const a = i * 2.4, y = 1.95 + (i / 9) * 1.5, d = 0.82 * Math.sqrt(Math.max(0.1, 1 - ((y - 2.35) / 1.35) ** 2)); k.add(clump(0.42 + r() * 0.2, i + 3, detail), i % 3 ? M.leaf : M.leafB, Math.cos(a) * d, y, Math.sin(a) * d); }
+  return k.build();
+}
+/** Naves industriales y vegetación al fondo, para cerrar el horizonte */
+export function backdrop() {
+  const k = new Kit(), r = seeded(31);
+  for (let i = 0; i < 26; i++) {
+    const w = 26 + r() * 26, d = 18 + r() * 12, h = 7 + r() * 5, x = -230 + (i % 13) * 36 + r() * 8, z = -78 - Math.floor(i / 13) * 48 - r() * 10;
+    if (x > 68) continue;
+    k.box(w, h, d, M.shed, x, 0, z);
+    k.profile([V(-d / 2 - 0.4, 0), V(d / 2 + 0.4, 0), V(0, 2.6)], w + 0.8, M.shedRoof, 0, 0, 0, 0);
+    const list = k.map.get(M.shedRoof), g = list[list.length - 1]; g.rotateY(Math.PI / 2); g.translate(x, h, z);
+    for (let q = -w / 2 + 4; q < w / 2 - 3; q += 7) k.box(3.6, 4, 0.1, i % 3 ? M.sage : M.teal, x + q, 0, z + d / 2 + 0.05);
+  }
   return k.build();
 }
 export function lamp(h = 12) {

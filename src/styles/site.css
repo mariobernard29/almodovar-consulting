@@ -104,7 +104,7 @@ p { text-wrap: pretty; }
 [data-boxes] .b1 { fill: var(--mint); } [data-boxes] .b2 { fill: #dcc3a5; } [data-boxes] .b3 { fill: #1f444b; }
 
 /* Ant */
-.ant { background: var(--ink); color: #c5d6d3; padding-block: var(--sec); } .ant h2 { color: #fff; max-width: 12ch; font-size: clamp(2.3rem, 4.6vw, 4.3rem); }
+.ant { background: var(--ink); color: #c5d6d3; padding-block: var(--sec); } .ant h2 { color: #fff; max-width: 15ch; font-size: clamp(2.3rem, 4.6vw, 4.3rem); }
 .ant-head { display: grid; grid-template-columns: 7fr 5fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
 .ant-in { display: grid; grid-template: 'a a b' clamp(260px, 32vw, 500px) 'c d b' clamp(220px, 24vw, 370px) / 5fr 3fr 4fr; gap: clamp(14px, 1.6vw, 26px); }
 .ant-in .a { grid-area: a; } .ant-in .b { grid-area: b; } .ant-in .c { grid-area: c; } .ant-in .d { grid-area: d; align-self: end; padding: 0 12px 8px; }

@@ -6,7 +6,7 @@ import { LOGO_FRAME, LOGO_A, LOGO_W, LOGO_H } from '../../data/logo.js';
 export const C = {
   deep: 0x1f444b, green: 0x3b6663, teal: 0x587f7b, sage: 0x7ba79f, mint: 0xa9c9c2,
   taupe: 0x7c746a, kraft: 0xc4a07c, kraftDark: 0xa67a4b, white: 0xf1f4f2, dark: 0x23292c,
-  sky: 0xdfe8e5, ground: 0xcdd5d3, asphalt: 0x77827f,
+  sky: 0xdfe8e5, ground: 0x9ba4a0, asphalt: 0x59625f,
 };
 
 const std = (color, roughness = 0.6, extra = {}) =>
@@ -18,11 +18,11 @@ export const M = {
   cartonB: std(0xb98f62, 0.85), tape: std(0xe6d3b6, 0.5), wood: std(0xd9b98a, 0.85), white: std(C.white, 0.5),
   dark: std(C.dark, 0.6), rubber: std(0x1c2022, 0.85), steel: std(0xaab4b2, 0.32, { metalness: 0.7 }),
   glass: std(0x17323a, 0.08, { metalness: 0.35 }), ground: std(C.ground, 0.95), asphalt: std(C.asphalt, 0.95),
-  floor: std(0xc6cfcb, 0.42), wall: std(0xe9eeeb, 0.8), line: std(0xf6f8f6, 0.8), quay: std(0xb4bdb9, 0.9),
+  floor: std(0xa3ada9, 0.36), wall: std(0xe9eeeb, 0.8), line: std(0xf6f8f6, 0.8), quay: std(0x8f9995, 0.9),
   leaf: std(0x6a918a, 0.85), leafB: std(0x86aaa2, 0.85), town: std(0xe6ebe8, 0.85), skin: std(0xb98363, 0.7),
   light: new THREE.MeshStandardMaterial({ color: 0xfff3dc, emissive: 0xffe2b0, emissiveIntensity: 1.6 }),
   screen: new THREE.MeshStandardMaterial({ color: 0x8fe3e6, emissive: 0x6fdde2, emissiveIntensity: 1.3 }),
-  red: std(0xb5533f, 0.45), hold: std(0x0e2024, 1),
+  red: std(0xb5533f, 0.45), hold: std(0x0e2024, 1), grass: std(0x7c9486, 0.95), shed: std(0xc9d2ce, 0.8), shedRoof: std(0x8fa5a2, 0.6),
 };
 
 const clean = (g) => {
