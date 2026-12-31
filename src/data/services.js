@@ -1,22 +1,22 @@
 export const SERVICES = [
   {
-    slug: 'diagnostico-operativo', photo: ['sesion', 'Sesión de trabajo alrededor de una mesa con reportes', '50% 50%', 1600, 1066], shot: 'patio',
+    slug: 'diagnostico-operativo', photo: ['reunion', 'Manos de tres personas revisando documentos sobre una mesa', '45% 50%', 1600, 1067], shot: 'patio',
     title: 'Diagnóstico y evaluación operativa',
     line: 'Vemos cómo trabaja hoy tu operación y dónde se está yendo el dinero.',
     intro: 'Antes de proponer cambios, recorremos tu operación contigo. Observamos el flujo real de materiales e información, hablamos con quienes lo hacen todos los días y revisamos los datos que ya tienes.',
     signs: ['Sabes que algo cuesta de más, pero no exactamente qué.', 'Cada área tiene una versión distinta del mismo problema.', 'Se toman decisiones sin datos confiables.'],
     work: [
       ['Levantamiento en sitio', 'Recorrido de almacén, compras, transporte y administración para documentar cómo se trabaja realmente.'],
-      ['Mapa de procesos', 'Quién hace qué, en qué orden y con qué información. Ahí aparecen los reprocesos y las esperas.'],
+      ['Mapeo de procesos', 'Es el primer paso para transformar tu operación. Identificamos oportunidades, eliminamos ineficiencias y diseñamos procesos más rentables.'],
       ['Prioridades', 'Los hallazgos ordenados por impacto y esfuerzo, para empezar por lo que más mueve el resultado.'],
     ],
     modes: ['Levantamiento de diagnóstico'],
   },
   {
-    slug: 'optimizacion-de-almacenes', photo: ['operador', 'Operador de almacén con chaleco junto a una tarima con cajas, frente a los racks', '72% 50%', 857, 598], shot: 'montacargas',
+    slug: 'optimizacion-de-almacenes', photo: ['pasillo', 'Interior de un almacén con racks llenos de cajas y tarimas en el pasillo', '80% 50%', 1600, 1067], shot: 'montacargas',
     title: 'Optimización de almacenes',
     line: 'Cada producto en su lugar, y menos recorridos para llegar a él.',
-    intro: 'Un almacén lleno no siempre es un almacén que funciona. Revisamos acomodo, recorridos y niveles de inventario para que recibir, guardar y surtir tome menos tiempo y menos espacio.',
+    intro: 'Un almacén lleno no siempre es un almacén que funciona. Revisamos acomodo, recorridos y niveles de inventario para que recibir, resguardar y surtir el material tome el menor tiempo y espacio posible.',
     signs: ['Falta espacio, pero hay producto que lleva meses sin moverse.', 'Surtir un pedido depende de que alguien recuerde dónde está cada cosa.', 'El inventario del sistema y el físico no coinciden.'],
     work: [
       ['Análisis de inventarios', 'Clasificación ABC, detección de producto obsoleto y sobreinventario, y nivel de seguridad por artículo.'],
@@ -26,7 +26,7 @@ export const SERVICES = [
     modes: ['Análisis de inventarios y reducción de costos', 'Optimización de almacenes y procesos'],
   },
   {
-    slug: 'planeacion-supply-chain', photo: ['contenedores', 'Contenedores azules alineados en un patio', '50% 50%', 860, 611], shot: 'puerto',
+    slug: 'planeacion-supply-chain', photo: ['gruas', 'Grúas de un puerto junto a un barco de carga al atardecer', '62% 60%', 1600, 1200], shot: 'puerto',
     title: 'Planeación y control de supply chain',
     line: 'Compras, inventario y demanda trabajando con el mismo plan.',
     intro: 'Cuando compras, ventas y almacén planean por separado, el resultado es faltante de unas cosas y exceso de otras. Conectamos la cadena para comprar lo necesario, en el momento necesario.',
@@ -52,7 +52,7 @@ export const SERVICES = [
     modes: ['Levantamiento de diagnóstico', 'Análisis de inventarios y reducción de costos'],
   },
   {
-    slug: 'estandarizacion-y-mejora-continua', photo: ['surtido', 'Persona con casco acomoda una caja en un rack de almacén', '30% 50%', 1600, 900], shot: 'banda',
+    slug: 'estandarizacion-y-mejora-continua', photo: ['racks', 'Tarimas con cajas acomodadas en los niveles de un rack', '75% 50%', 1600, 1065], shot: 'banda',
     title: 'Estandarización y mejora continua',
     line: 'Que el trabajo salga igual de bien sin importar quién esté en turno.',
     intro: 'Documentamos la mejor forma conocida de hacer cada tarea, la probamos con tu equipo y dejamos un método para seguir mejorándola. Con principios Lean y sin burocracia.',
@@ -65,7 +65,7 @@ export const SERVICES = [
     modes: ['Estandarización y control', 'Seguimiento en automatización de procesos de SCM'],
   },
   {
-    slug: 'desarrollo-organizacional-y-capacitacion', photo: ['pizarra', 'Revisión de un plan de trabajo frente a un pizarrón', '50% 45%', 931, 1396], shot: 'almacen',
+    slug: 'desarrollo-organizacional-y-capacitacion', photo: ['notas', 'Manos que acomodan notas adhesivas sobre un plan de trabajo', '50% 50%', 1600, 1083], shot: 'almacen',
     title: 'Desarrollo organizacional y capacitación',
     line: 'Un equipo que entiende el proceso y puede sostenerlo.',
     intro: 'Ningún cambio dura si la gente no lo hace suyo. Definimos responsabilidades y capacitamos a tu equipo con ejemplos de su propia operación.',

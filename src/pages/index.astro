@@ -5,10 +5,10 @@ import Stage from '../components/Stage.astro';
 import Cta from '../components/Cta.astro';
 import { SERVICES } from '../data/services.js';
 const stops = [
-  ['Puerto', 'Todo empieza con un buen plan', 'Lo que compras, cuándo llega y cuánto necesitas tener. Cuando la cadena se planea completa, dejan de aparecer las urgencias.', 'planeacion-supply-chain', 'Planeación y control de supply chain'],
-  ['Ruta', 'Mover también cuesta', 'Unidades llenas, rutas con sentido y entregas a tiempo. Lo que se mide en el camino deja de ser un gasto sorpresa.', 'transporte-y-distribucion', 'Transporte y distribución'],
-  ['Almacén', 'Encontrar, bajar, surtir', 'Un almacén ordenado se nota en minutos: menos recorridos, menos errores y menos dinero detenido en los racks.', 'optimizacion-de-almacenes', 'Optimización de almacenes'],
-  ['Cliente', 'Lo que tu cliente ve', 'Su pedido completo, el día que lo prometiste. Para eso se ordena todo lo anterior.', 'estandarizacion-y-mejora-continua', 'Estandarización y mejora continua'],
+  ['Compras', 'Todo empieza con un buen plan', 'Lo que compras, cuándo llega y cuánto necesitas tener. Cuando la cadena se planea completa, dejan de aparecer las urgencias.', 'planeacion-supply-chain', 'Planeación y control de supply chain'],
+  ['Recibo', 'Recibir bien ahorra después', 'Cada entrega se revisa, se registra y pasa a su lugar. Lo que entra en orden no se busca ni se cuenta dos veces.', 'estandarizacion-y-mejora-continua', 'Estandarización y mejora continua'],
+  ['Almacenaje', 'Encontrar, bajar, surtir', 'Un almacén ordenado se nota en minutos: menos recorridos, menos errores y menos dinero detenido en los racks.', 'optimizacion-de-almacenes', 'Optimización de almacenes'],
+  ['Distribución', 'Lo que tu cliente ve', 'Su pedido completo, el día que lo prometiste. Unidades llenas, rutas con sentido y entregas a tiempo.', 'transporte-y-distribucion', 'Transporte y distribución'],
 ];
 // nueve cajas: [x,y] inicial en desorden y final en formación
 const mess = [[6,58,-18],[34,12,24],[78,70,-9],[52,44,38],[88,18,12],[16,22,-30],[64,8,-14],[40,74,16],[90,46,-26]];
@@ -89,7 +89,7 @@ const gains = [
   </section>
 
   <section class="wrap metodo">
-    <figure class="leaf" data-reveal><img src="/img/equipo-patio.webp" alt="Dos personas con casco y chaleco revisan datos en una computadora frente a contenedores" loading="lazy" width="866" height="559" class="izq" data-par /></figure>
+    <figure class="leaf" data-reveal><img src="/img/patio.webp" alt="Vista aérea de un centro de distribución con tráileres estacionados en el patio" loading="lazy" width="1600" height="1066" style="object-position:66% 50%" data-par /></figure>
     <div>
       <h2>Ve más allá de tus problemas y conviértelos en soluciones</h2>
       <dl>

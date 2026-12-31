@@ -46,8 +46,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', n
     <div class="wrap foot-in">
       <div class="foot-brand"><Logo class="foot-logo" /><p>{SITE.tagline}.</p></div>
       <nav aria-label="Servicios"><h2>Servicios</h2>{SERVICES.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}</nav>
-      <nav aria-label="Sitio"><h2>Firma</h2><a href="/nosotros">Nosotros</a><a href="/conceptos">Conceptos</a><a href="/contacto">Contacto</a><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a></nav>
-      <address><h2>Contacto</h2><a href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a><a href={`mailto:${SITE.email}`}><Dato tipo="correo">{SITE.email}</Dato></a><span>{SITE.city}</span></address>
+      <nav aria-label="Sitio"><h2>Firma</h2><a href="/nosotros">Nosotros</a><a href="/conceptos">Conceptos</a><a href="/contacto">Contacto</a></nav>
+      <address><h2>Contacto</h2><a href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a><a href={`mailto:${SITE.email}`}><Dato tipo="correo">{SITE.email}</Dato></a><a href={SITE.instagram} target="_blank" rel="noopener"><Dato tipo="instagram"><span class="sr">Instagram </span>@almodovarconsultores</Dato></a><span>{SITE.city}</span></address>
     </div>
     <p class="wrap legal">© {new Date().getFullYear()} {SITE.name} <a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
   </footer>

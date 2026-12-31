@@ -204,3 +204,5 @@ input[type=range] { appearance: none; width: 100%; height: 32px; margin: 0; back
 @media (max-width: 560px) { .foot-in, .forma, .dir { grid-template-columns: minmax(0, 1fr); } .dir-mark { aspect-ratio: 16/10; } .foot-in { gap: 32px; } .send .btn { width: 100%; } }
 @media (max-height: 640px) and (min-width: 821px) { .hero .wrap { padding-top: 96px; } .hero h1 { font-size: 2.49rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; } @view-transition { navigation: none; } }
+@media (max-width: 430px) { .rail a { min-width: 0; font-size: .84rem; } }
+@media (max-width: 350px) { .rail { padding-inline: 12px; } .rail-line { inset-inline: 12px; } .rail a { font-size: .75rem; } }
