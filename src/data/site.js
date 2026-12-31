@@ -1,12 +1,12 @@
 // Datos generales del sitio. Cambia aquí y se actualiza en todas las páginas.
 export const SITE = {
   name: 'Almodóvar Consultores',
-  tagline: 'Transformamos tu operación hoy',
+  tagline: 'Transformamos tu operación hoy', taglineEn: 'We transform your operation today',
   phone: '668 139 01 01',
   phoneIntl: '+52 668 139 01 01', // para buscadores
   whatsapp: 'https://wa.me/526681390101', // lleva 52 para que WhatsApp abra la conversación
   email: 'asesoria@almodovarconsultores.com',
-  city: 'Guadalajara, Jalisco',
+  city: 'Guadalajara, Jalisco', cityEn: 'Guadalajara, Jalisco, Mexico',
   instagram: 'https://www.instagram.com/almodovarconsultores',
 };
 
@@ -14,8 +14,8 @@ export const SITE = {
  *  pon aquí el nombre o razón social y el domicilio completos. Cambia la fecha con cada modificación. */
 export const LEGAL = {
   responsable: 'Almodóvar Consultores',
-  domicilio: 'Guadalajara, Jalisco, México',
-  avisoFecha: '30 de diciembre de 2026',
+  domicilio: 'Guadalajara, Jalisco, México', domicilioEn: 'Guadalajara, Jalisco, Mexico',
+  avisoFecha: '30 de diciembre de 2026', avisoFechaEn: 'December 30, 2026',
 };
 
 /** El formulario lo recibe Netlify Forms (formulario "contacto") y de ahí se avisa por correo.
@@ -24,7 +24,7 @@ export const LEGAL = {
 export const FORM_ENDPOINT = '/';
 
 export const NAV = [
-  ['Servicios', '/servicios'],
-  ['Nosotros', '/nosotros'],
-  ['Conceptos', '/conceptos'],
+  ['Servicios', '/servicios', 'Services'],
+  ['Nosotros', '/nosotros', 'About us'],
+  ['Conceptos', '/conceptos', 'Concepts'],
 ];

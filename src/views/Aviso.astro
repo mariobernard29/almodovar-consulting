@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, LEGAL } from '../data/site.js';
+import { i18n } from '../data/i18n.js';
+const { lang, T } = i18n(Astro.url);
+const mail = `mailto:${SITE.email}?subject=${encodeURIComponent(T('Datos personales', 'Personal data'))}`;
+---
+<Base title={T('Aviso de privacidad', 'Privacy notice')} description={T('Qué datos personales recibe Almodóvar Consultores, para qué los usa y cómo puedes consultarlos, corregirlos o pedir que se eliminen.', 'What personal data Almodóvar Consultores receives, what it is used for and how you can review it, correct it or ask for its deletion.')}>
+  <article class="wrap con-hero aviso">
+    {lang === 'en' ? <>
+    <h1>Privacy notice</h1>
+    <p>Here we explain what personal data we receive, what we use it for and how you can decide about it.</p>
+    <p class="fecha">Last updated: {LEGAL.avisoFechaEn}. This is a translation of the <a href="/aviso-de-privacidad">notice in Spanish</a>; if they differ, the Spanish version applies.</p>
+
+    <h2>Who is responsible for your data</h2>
+    <p>{LEGAL.responsable}, located in {LEGAL.domicilioEn}, is responsible for processing your personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties.</p>
+
+    <h2>What data we receive</h2>
+    <p>The data you give us in the contact form, by email or by phone:</p>
+    <ul><li>Name</li><li>Company</li><li>Email</li><li>Phone number, if you choose to leave it</li><li>The service you are interested in and what you tell us in your message</li></ul>
+    <p>We do not ask for sensitive personal data, or for financial or asset information. Please do not include it in your message.</p>
+
+    <h2>What we use it for</h2>
+    <ul><li>Replying to your message</li><li>Understanding what your operation needs and preparing a proposal, if you ask for one</li><li>Following up on the conversation you started with us</li></ul>
+    <p>These purposes are necessary to assist you. We do not use your data for advertising or for other purposes that would require your separate consent. If that changes, we will ask you first.</p>
+
+    <h2>Who it is shared with</h2>
+    <p>We do not transfer your data to third parties, except where the law allows or requires it without consent. If a transfer ever required your consent, we would ask you first and you could accept it or not.</p>
+    <p>The website, the form and our email run on internet service providers that store the information on our behalf. Their servers may be outside Mexico.</p>
+
+    <h2>How to limit the use of your data or withdraw your consent</h2>
+    <p>Write to <a href={mail}>{SITE.email}</a> and tell us which use you want to limit or that you withdraw your consent. You can do so at any time; it does not affect what was done before your request.</p>
+
+    <h2>Your rights of access, rectification, cancellation and objection</h2>
+    <p>You can ask us to tell you what data we have about you, to correct it, to delete it or to stop using it. Send your request to <a href={mail}>{SITE.email}</a> with:</p>
+    <ul><li>Your name and an address or other means of receiving the reply</li><li>A document proving your identity or, if you act for someone else, your identity and authority to represent them</li><li>The right you want to exercise or what you are requesting</li><li>A description of the data involved, unless you are only asking for access</li><li>If you ask for a correction, the change to be made and the document that supports it</li><li>Any other detail that helps us locate your information</li></ul>
+    <p>We will reply within a maximum of twenty days after receiving the request. If it is granted, we will carry it out within fifteen days after the reply. Each period may be extended once, for an equal period, when the case justifies it. If you ask for access, we will send you the information electronically.</p>
+    <p>The process is free of charge; only reproduction, copying or shipping costs could be charged.</p>
+
+    <h2>Cookies</h2>
+    <p>This site does not use advertising or analytics cookies.</p>
+
+    <h2>Changes to this notice</h2>
+    <p>If we change this notice, we will publish the new version on this page with the date it was updated.</p>
+
+    <h2>Authority</h2>
+    <p>If you believe we did not handle your request properly, you can contact Mexico’s Secretaría Anticorrupción y Buen Gobierno, the authority on personal data protection.</p>
+    </> : <>
+    <h1>Aviso de privacidad</h1>
+    <p>Aquí te decimos qué datos personales recibimos, para qué los usamos y cómo puedes decidir sobre ellos.</p>
+    <p class="fecha">Última actualización: {LEGAL.avisoFecha}</p>
+
+    <h2>Quién es responsable de tus datos</h2>
+    <p>{LEGAL.responsable}, con domicilio en {LEGAL.domicilio}, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+
+    <h2>Qué datos recibimos</h2>
+    <p>Los que tú nos das en el formulario de contacto, por correo o por teléfono:</p>
+    <ul><li>Nombre</li><li>Empresa</li><li>Correo electrónico</li><li>Teléfono, si decides dejarlo</li><li>El servicio que te interesa y lo que nos cuentas en tu mensaje</li></ul>
+    <p>No pedimos datos personales sensibles, financieros ni patrimoniales. Por favor no los incluyas en tu mensaje.</p>
+
+    <h2>Para qué los usamos</h2>
+    <ul><li>Responder a tu mensaje</li><li>Entender lo que necesita tu operación y preparar una propuesta, si la solicitas</li><li>Dar seguimiento a la conversación que iniciaste con nosotros</li></ul>
+    <p>Estas finalidades son necesarias para atenderte. No usamos tus datos para publicidad ni para otros fines que requieran tu consentimiento por separado. Si eso cambia, te lo pediremos antes.</p>
+
+    <h2>Con quién se comparten</h2>
+    <p>No transferimos tus datos a terceros, salvo en los casos en que la ley lo permite u obliga sin necesidad de consentimiento. Si alguna transferencia requiriera tu consentimiento, te lo preguntaremos antes y podrás aceptarla o no.</p>
+    <p>El sitio, el formulario y el correo funcionan con proveedores de servicios de internet que guardan la información por cuenta nuestra. Sus servidores pueden estar fuera de México.</p>
+
+    <h2>Cómo limitar el uso de tus datos o retirar tu consentimiento</h2>
+    <p>Escríbenos a <a href={mail}>{SITE.email}</a> y dinos qué uso quieres limitar o que retiras tu consentimiento. Puedes hacerlo en cualquier momento; no tiene efectos sobre lo que ya se hizo antes de tu solicitud.</p>
+
+    <h2>Tus derechos de acceso, rectificación, cancelación y oposición</h2>
+    <p>Puedes pedir que te digamos qué datos tuyos tenemos, que los corrijamos, que los eliminemos o que dejemos de usarlos. Envía tu solicitud a <a href={mail}>{SITE.email}</a> con:</p>
+    <ul><li>Tu nombre y un domicilio u otro medio para recibir la respuesta</li><li>Un documento que acredite tu identidad o, si actúas por alguien más, tu identidad y representación</li><li>El derecho que quieres ejercer o lo que solicitas</li><li>La descripción de los datos de que se trata, salvo que solo pidas acceso</li><li>Si pides una corrección, el cambio que hay que hacer y el documento que lo respalde</li><li>Cualquier otro dato que nos ayude a localizar tu información</li></ul>
+    <p>Te responderemos en un máximo de veinte días a partir de que recibamos la solicitud. Si procede, la haremos efectiva dentro de los quince días siguientes a la respuesta. Cada plazo puede ampliarse una sola vez, por un periodo igual, cuando el caso lo justifique. Si pides acceso, te enviaremos la información por medios electrónicos.</p>
+    <p>El trámite es gratuito; solo podrían cobrarse los costos de reproducción, copias o envío.</p>
+
+    <h2>Cookies</h2>
+    <p>Este sitio no usa cookies de publicidad ni de análisis.</p>
+
+    <h2>Cambios a este aviso</h2>
+    <p>Si modificamos este aviso, publicaremos la nueva versión en esta página con su fecha de actualización.</p>
+
+    <h2>Autoridad</h2>
+    <p>Si consideras que no atendimos bien tu solicitud, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, autoridad en materia de protección de datos personales.</p>
+    </>}
+  </article>
+</Base>

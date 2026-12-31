@@ -1,14 +1,16 @@
 ---
 import Dato from './Dato.astro';
 import { SITE } from '../data/site.js';
-const { title = 'Cuéntanos cómo trabaja hoy tu operación.', text = 'Con una primera conversación basta para saber por dónde conviene empezar.', href = '/contacto' } = Astro.props;
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
+const { title = T("Cuéntanos cómo trabaja hoy tu operación.", "Tell us how your operation works today."), text = T("Con una primera conversación basta para saber por dónde conviene empezar.", "One first conversation is enough to know where to start."), href = H('/contacto') } = Astro.props;
 ---
 <section class="cta">
   <div class="wrap cta-in">
     <div class="cta-copy">
       <h2>{title}</h2><p>{text}</p>
-      <div class="acts"><a class="btn big" href={href}>Escríbenos</a><a class="link" href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a></div>
+      <div class="acts"><a class="btn big" href={href}>{T("Escríbenos", "Write to us")}</a><a class="link" href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a></div>
     </div>
-    <img class="cta-bot" src="/img/robot-cajas.webp" alt="Robot de almacén con la marca Almodóvar Consultores cargando cajas" loading="lazy" width="768" height="1200" />
+    <img class="cta-bot" src="/img/robot-cajas.webp" alt={T("Robot de almacén con la marca Almodóvar Consultores cargando cajas", "Almodóvar Consultores branded warehouse robot carrying boxes")} loading="lazy" width="768" height="1200" />
   </div>
 </section>

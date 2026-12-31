@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Dato from '../components/Dato.astro';
+import { SITE, LEGAL, FORM_ENDPOINT } from '../data/site.js';
+import { services } from '../data/services.js';
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
+---
+<Base title={T("Contacto", "Contact")} description={T("Escríbenos por WhatsApp al 668 139 01 01 o desde el formulario. Almodóvar Consultores, Guadalajara, Jalisco.", "Message us on WhatsApp at +52 668 139 01 01 or use the form. Almodóvar Consultores, Guadalajara, Jalisco, Mexico.")}>
+  <section class="wrap contacto">
+    <div class="con-side">
+      <h1>{T("Platiquemos de tu operación", "Let's talk about your operation")}</h1>
+      <p>{T("Cuéntanos qué te preocupa hoy. No hace falta tener los datos listos, para eso estamos.", "Tell us what worries you today. You do not need to have the data ready; that is what we are here for.")}</p>
+      <address>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener"><small>WhatsApp</small><Dato tipo="whatsapp">{SITE.phone}</Dato></a>
+        <a href={`mailto:${SITE.email}`}><small>{T('Correo', 'Email')}</small><Dato tipo="correo">{SITE.email}</Dato></a>
+        <a href={SITE.instagram} target="_blank" rel="noopener"><small>Instagram</small><Dato tipo="instagram">@almodovarconsultores</Dato></a>
+        <span><small>{T("Ubicación", "Location")}</small>{T(SITE.city, SITE.cityEn)}</span>
+      </address>
+    </div>
+    <form class="forma" id="contacto-form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="sitio" novalidate data-endpoint={FORM_ENDPOINT} data-mail={SITE.email}>
+      <input type="hidden" name="form-name" value="contacto" /><input type="hidden" name="idioma" value={T("Español", "Inglés")} /><input type="hidden" name="subject" value="Nuevo mensaje desde almodovarconsultores.com" />
+      <div class="f"><label for="nombre">{T("Nombre", "Name")}</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="100" /></div>
+      <div class="f"><label for="empresa">{T("Empresa", "Company")}</label><input id="empresa" name="empresa" autocomplete="organization" required maxlength="120" /></div>
+      <div class="f"><label for="correo">{T("Correo", "Email")}</label><input id="correo" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+      <div class="f"><label for="telefono">{T('Teléfono', 'Phone')} <i>{T("opcional", "optional")}</i></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" /></div>
+      <div class="f full"><label for="servicio">{T("¿En qué te ayudamos?", "How can we help you?")}</label>
+        <select id="servicio" name="servicio"><option value="Todavía no sé">{T("Todavía no sé por dónde empezar", "I do not know where to start yet")}</option>{services(lang).map((s) => <option value={s.titleEs} data-slug={s.slug}>{s.title}</option>)}</select></div>
+      <div class="f full"><label for="mensaje">{T("Cuéntanos de tu operación", "Tell us about your operation")}</label><textarea id="mensaje" name="mensaje" rows="5" required maxlength="3000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>{T("No llenar", "Leave blank")}<input name="sitio" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="full privacidad">{T(`${LEGAL.responsable}, con domicilio en ${LEGAL.domicilio}, usa los datos de este formulario solo para responderte, preparar una propuesta si la pides y dar seguimiento. No pedimos datos sensibles. Para limitar su uso, escribe a`, `${LEGAL.responsable}, located in ${LEGAL.domicilioEn}, uses the data in this form only to reply to you, prepare a proposal if you ask for one and follow up. We do not ask for sensitive data. To limit its use, write to`)} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. {T('Consulta el', 'See the')} <a href={H('/aviso-de-privacidad')}>{T('aviso de privacidad completo', 'full privacy notice')}</a>.</p>
+      <div class="full send"><button class="btn big" type="submit">{T("Enviar mensaje", "Send message")}</button></div>
+      <div class="full estado" role="status" tabindex="-1"></div>
+    </form>
+  </section>
+</Base>
+<script>
+  const T = (es: string, en: string) => (document.documentElement.lang === 'en' ? en : es);
+  const form = document.getElementById('contacto-form') as HTMLFormElement, out = form.querySelector<HTMLElement>('.estado')!;
+  const slug = new URLSearchParams(location.search).get('servicio');
+  if (slug) { const o = [...form.querySelectorAll<HTMLOptionElement>('option')].find((x) => x.dataset.slug === slug); if (o) o.selected = true; }
+  const fields = [...form.querySelectorAll<HTMLInputElement>('.f input,.f textarea')];
+  const msg: Record<string, string> = { nombre: T("Escribe tu nombre.", "Enter your name."), empresa: T("Escribe el nombre de tu empresa.", "Enter your company name."), email: T("Escribe tu correo.", "Enter your email."), mensaje: T("Cuéntanos brevemente qué necesitas.", "Tell us briefly what you need.") };
+  const check = (el: HTMLInputElement) => {
+    let e = '';
+    if (el.required && !el.value.trim()) e = msg[el.name];
+    else if (el.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) e = T("Revisa el correo: debe verse como nombre@empresa.com.", "Check the email: it should look like name@company.com.");
+    else if (el.name === 'telefono' && el.value.trim() && el.value.replace(/\D/g, '').length < 10) e = T("El teléfono debe tener al menos 10 dígitos.", "The phone number must have at least 10 digits.");
+    let s = el.parentElement!.querySelector<HTMLElement>('.err');
+    if (e && !s) { s = document.createElement('span'); s.className = 'err'; s.id = `${el.id}-err`; el.after(s); }
+    if (s) s.textContent = e;
+    el.setAttribute('aria-invalid', String(!!e)); e ? el.setAttribute('aria-describedby', `${el.id}-err`) : el.removeAttribute('aria-describedby');
+    return !e;
+  };
+  fields.forEach((el) => { el.addEventListener('blur', () => el.value && check(el)); el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && check(el)); });
+  const say = (cls: string, text: string, link?: [string, string]) => {
+    out.className = `full estado ${cls}`; out.replaceChildren(Object.assign(document.createElement('p'), { textContent: text }));
+    if (link) out.append(Object.assign(document.createElement('a'), { className: 'btn', textContent: link[0], href: link[1] })); out.focus();
+  };
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const bad = fields.filter((f) => !check(f)); if (bad.length) { bad[0].focus(); return; }
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>; if (d.sitio) return;
+    const body = `Nombre: ${d.nombre}\nEmpresa: ${d.empresa}\nCorreo: ${d.email}\nTeléfono: ${d.telefono || '-'}\nTema: ${d.servicio}\n\n${d.mensaje}`;
+    const mail = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`Contacto desde el sitio: ${d.empresa}`)}&body=${encodeURIComponent(body)}`;
+    if (!form.dataset.endpoint) { say('aviso', T("Tu mensaje está listo, pero el envío desde el sitio todavía no está activo. Mándalo desde tu correo; ya va redactado.", "Your message is ready, but sending from the site is not active yet. Send it from your own email; it is already written."), [T("Abrir en mi correo", "Open in my email"), mail]); return; }
+    const b = form.querySelector('button')!; b.disabled = true; b.textContent = T("Enviando…", "Sending…");
+    try {
+      const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(d).toString() });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset(); say('ok', T("Recibimos tu mensaje. Te respondemos al correo que nos dejaste.", "We received your message. We will reply to the email you gave us."));
+    } catch { say('aviso', T("No se pudo enviar. Tu mensaje sigue aquí; intenta de nuevo o mándalo desde tu correo.", "It could not be sent. Your message is still here; try again or send it from your own email."), [T("Abrir en mi correo", "Open in my email"), mail]); }
+    b.disabled = false; b.textContent = T("Enviar mensaje", "Send message");
+  });
+</script>

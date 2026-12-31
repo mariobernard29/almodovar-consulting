@@ -5,24 +5,27 @@ import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import Dato from '../components/Dato.astro';
 import { SITE, NAV } from '../data/site.js';
-import { SERVICES } from '../data/services.js';
+import { services } from '../data/services.js';
+import Banderas from '../components/Banderas.astro';
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
 const { title, description, over = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: logística, almacenes y supply chain para empresas`;
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${T('logística, almacenes y supply chain para empresas', 'logistics, warehousing and supply chain for companies')}`;
 const url = new URL(path, Astro.site);
 const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: Astro.site, telephone: SITE.phoneIntl, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Guadalajara', addressRegion: 'Jalisco', addressCountry: 'MX' }, sameAs: [SITE.instagram] };
 ---
 <!doctype html>
-<html lang="es-MX">
+<html lang={T('es-MX', 'en')}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{full}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
+  {alt && <><link rel="alternate" hreflang="es-MX" href={new URL(alt.es, Astro.site)} /><link rel="alternate" hreflang="en" href={new URL(alt.en, Astro.site)} /><link rel="alternate" hreflang="x-default" href={new URL(alt.es, Astro.site)} /></>}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#dfe8e5" />
-  <meta property="og:type" content="website" /><meta property="og:locale" content="es_MX" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content={T('es_MX', 'en_US')} />
   <meta property="og:title" content={full} /><meta property="og:description" content={description} />
   <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/img/og.jpg', Astro.site)} />
   <meta name="twitter:card" content="summary_large_image" />
@@ -30,26 +33,27 @@ const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', n
   <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Ir al contenido</a>
+  <a class="skip" href="#contenido">{T("Ir al contenido", "Skip to content")}</a>
   <header class:list={['top', { over }]}>
-    <a class="brand" href="/" aria-label="Almodóvar Consultores, inicio">
+    <a class="brand" href={H('/')} aria-label={T("Almodóvar Consultores, inicio", "Almodóvar Consultores, home")}>
       <Logo /><span><b>Almodóvar</b><i>Consultores</i></span>
     </a>
-    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><i></i><i></i></button>
-    <nav id="menu" aria-label="Principal">
-      {NAV.map(([t, h]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
-      <a class="btn" href="/contacto" aria-current={path === '/contacto' ? 'page' : undefined}>Hablemos</a>
+    <Banderas alt={alt} lang={lang} />
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">{T("Menú", "Menu")}</span><i></i><i></i></button>
+    <nav id="menu" aria-label={T("Principal", "Main")}>
+      {NAV.map(([t, h, en]) => <a href={H(h)} aria-current={path.startsWith(H(h)) ? 'page' : undefined}>{T(t, en)}</a>)}
+      <a class="btn" href={H('/contacto')} aria-current={path === H('/contacto') ? 'page' : undefined}>{T("Hablemos", "Let's talk")}</a>
     </nav>
   </header>
   <main id="contenido"><slot /></main>
   <footer class="foot">
     <div class="wrap foot-in">
-      <div class="foot-brand"><Logo class="foot-logo" /><p>{SITE.tagline}.</p></div>
-      <nav aria-label="Servicios"><h2>Servicios</h2>{SERVICES.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}</nav>
-      <nav aria-label="Sitio"><h2>Firma</h2><a href="/nosotros">Nosotros</a><a href="/conceptos">Conceptos</a><a href="/contacto">Contacto</a></nav>
-      <address><h2>Contacto</h2><a href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a><a href={`mailto:${SITE.email}`}><Dato tipo="correo">{SITE.email}</Dato></a><a href={SITE.instagram} target="_blank" rel="noopener"><Dato tipo="instagram"><span class="sr">Instagram </span>@almodovarconsultores</Dato></a><span>{SITE.city}</span></address>
+      <div class="foot-brand"><Logo class="foot-logo" /><p>{T(SITE.tagline, SITE.taglineEn)}.</p></div>
+      <nav aria-label={T("Servicios", "Services")}><h2>{T("Servicios", "Services")}</h2>{services(lang).map((s) => <a href={s.path}>{s.title}</a>)}</nav>
+      <nav aria-label={T("Sitio", "Site")}><h2>{T("Firma", "Firm")}</h2><a href={H('/nosotros')}>{T("Nosotros", "About us")}</a><a href={H('/conceptos')}>{T("Conceptos", "Concepts")}</a><a href={H('/contacto')}>{T("Contacto", "Contact")}</a></nav>
+      <address><h2>{T("Contacto", "Contact")}</h2><a href={SITE.whatsapp} target="_blank" rel="noopener"><Dato tipo="whatsapp"><span class="sr">WhatsApp </span>{SITE.phone}</Dato></a><a href={`mailto:${SITE.email}`}><Dato tipo="correo">{SITE.email}</Dato></a><a href={SITE.instagram} target="_blank" rel="noopener"><Dato tipo="instagram"><span class="sr">Instagram </span>@almodovarconsultores</Dato></a><span>{T(SITE.city, SITE.cityEn)}</span></address>
     </div>
-    <p class="wrap legal">© {new Date().getFullYear()} {SITE.name} <a href="/aviso-de-privacidad">Aviso de privacidad</a></p>
+    <p class="wrap legal">© {new Date().getFullYear()} {SITE.name} <a href={H('/aviso-de-privacidad')}>{T("Aviso de privacidad", "Privacy notice")}</a></p>
   </footer>
   <script>import '../scripts/site.js';</script>
 </body>

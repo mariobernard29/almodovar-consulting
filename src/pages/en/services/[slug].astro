@@ -1,0 +1,6 @@
+---
+import V from '../../../views/Servicio.astro';
+import { services } from '../../../data/services.js';
+export const getStaticPaths = () => services('en').map((s, i, a) => ({ params: { slug: s.slugEn }, props: { s, next: a[(i + 1) % a.length] } }));
+---
+<V {...Astro.props} />

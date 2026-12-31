@@ -1,0 +1,131 @@
+---
+import '@fontsource/anton';
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Cta from '../components/Cta.astro';
+import { services } from '../data/services.js';
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
+const SERVICES = services(lang);
+const stops = [
+  [T("Compras", "Purchasing"), T("Todo empieza con un buen plan", "It all starts with a good plan"), T("Lo que compras, cuándo llega y cuánto necesitas tener. Cuando la cadena se planea completa, dejan de aparecer las urgencias.", "What you buy, when it arrives and how much you need to have. When the whole chain is planned, the emergencies stop."), 'planeacion-supply-chain', T("Planeación y control de supply chain", "Supply chain planning and control")],
+  [T("Recibo", "Receiving"), T("Recibir bien ahorra después", "Receiving well saves later"), T("Cada entrega se revisa, se registra y pasa a su lugar. Lo que entra en orden no se busca ni se cuenta dos veces.", "Every delivery is checked, recorded and put in its place. What comes in orderly never has to be searched for or counted twice."), 'estandarizacion-y-mejora-continua', T("Estandarización y mejora continua", "Standardization and continuous improvement")],
+  [T("Almacenaje", "Storage"), T("Encontrar, bajar, surtir", "Find, pull, pick"), T("Un almacén ordenado se nota en minutos: menos recorridos, menos errores y menos dinero detenido en los racks.", "You notice an organized warehouse in minutes: fewer trips, fewer mistakes and less money sitting on the racks."), 'optimizacion-de-almacenes', T("Optimización de almacenes", "Warehouse optimization")],
+  [T("Distribución", "Distribution"), T("Lo que tu cliente ve", "What your customer sees"), T("Su pedido completo, el día que lo prometiste. Unidades llenas, rutas con sentido y entregas a tiempo.", "Their complete order, on the day you promised. Full vehicles, sensible routes and on-time deliveries."), 'transporte-y-distribucion', T("Transporte y distribución", "Transportation and distribution")],
+];
+// nueve cajas: [x,y] inicial en desorden y final en formación
+const mess = [[6,58,-18],[34,12,24],[78,70,-9],[52,44,38],[88,18,12],[16,22,-30],[64,8,-14],[40,74,16],[90,46,-26]];
+const forms = {
+  costos: [[8,16],[8,38],[8,60],[8,82],[32,38],[32,60],[32,82],[56,60],[56,82]],
+  orden: [[24,24],[46,24],[68,24],[24,46],[46,46],[68,46],[24,68],[46,68],[68,68]],
+  renta: [[14,82],[36,82],[36,60],[58,82],[58,60],[58,38],[80,82],[80,60],[80,16]],
+};
+const gains = [
+  ['costos', T("Reducción de costos", "Cost reduction"), T("Inventarios, compras, transporte y gastos operativos.", "Inventory, purchasing, transportation and operating expenses.")],
+  ['orden', T("Orden operativo", "Operational order"), T("Procesos, procedimientos, indicadores y responsabilidades.", "Processes, procedures, indicators and responsibilities.")],
+  ['renta', T("Rentabilidad", "Profitability"), T("Productividad, planeación, control y mejora continua.", "Productivity, planning, control and continuous improvement.")],
+];
+---
+<Base over description={T("Consultoría en logística, almacenes y supply chain para empresas en Guadalajara. Ordenamos procesos, reducimos costos y hacemos más rentable tu operación.", "Logistics, warehousing and supply chain consulting for companies in Guadalajara, Mexico. We organize processes, reduce costs and make your operation more profitable.")}>
+  <section class="viaje" id="viaje">
+    <div class="viaje-pin">
+      <Stage shots={['hero', 'puerto', 'ruta', 'almacen', 'cliente']} label={T("Escena 3D: un barco descarga contenedores en un puerto; la carga viaja en camión a un almacén, un montacargas baja tarimas y el pedido llega a un negocio.", "3D scene: a ship unloads containers at a port; the cargo travels by truck to a warehouse, a forklift lowers pallets and the order reaches a store.")} />
+      <nav class="rail" aria-label={T("Recorrido de la cadena", "Supply chain tour")}>
+        <span class="rail-line"><i></i></span>
+        {stops.map(([n], i) => <a href={`#parada-${i + 1}`} data-stop={i + 1}>{n}</a>)}
+      </nav>
+    </div>
+    <div class="viaje-flow">
+      <div class="hero">
+        <div class="wrap">
+          <h1>{T('Transformamos tu operación', 'We transform your operation')} <em>{T('hoy', 'today')}</em></h1>
+          <p>{T("Consultoría en logística, almacenes y supply chain para que tu empresa trabaje con orden, gaste menos y gane más.", "Logistics, warehousing and supply chain consulting so your company runs in order, spends less and earns more.")}</p>
+          <div class="acts"><a class="btn big" href={H('/contacto')}>{T("Platiquemos de tu operación", "Let's talk about your operation")}</a><a class="link" href={H('/servicios')}>{T("Ver servicios", "See services")}</a></div>
+        </div>
+      </div>
+      {stops.map(([n, h, t, slug, s], i) => (
+        <div class="stop" id={`parada-${i + 1}`}><div class="wrap"><article class="stop-card">
+          <h2>{h}</h2><p>{t}</p><a class="link" href={H(`/servicios/${slug}`)}>{s}</a>
+        </article></div></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="cartel" aria-label={T("No se trata de almacenar más, sino de mover mejor", "It's not about storing more, it's about moving better")}>
+    <p aria-hidden="true"><span class="g1" data-slide="-1">{T("No se trata de", "It's not about")}</span><span class="g2" data-slide="1">{T("almacenar más", "storing more")}</span><span class="g3" data-slide="-1">{T("sino de mover", "it's about moving")}</span><span class="g3 xl" data-slide="1">{T("mejor", "better")}</span></p>
+  </section>
+
+  <section class="wrap areas">
+    <header class="sec-head"><h2>{T("En qué te ayudamos", "How we help you")}</h2><p>{T("Somos una firma que acompaña a pequeñas y medianas empresas a construir operaciones eficientes, procesos estandarizados y modelos de gestión que impulsen su crecimiento.", "We are a firm that helps small and medium-sized companies build efficient operations, standardized processes and management models that drive their growth.")}</p></header>
+    <div class="areas-in">
+      <div class="areas-view" aria-hidden="true">{SERVICES.map((s, i) => <img class={i ? '' : 'on'} src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} />)}</div>
+      <ul class="areas-list">
+        {SERVICES.map((s, i) => <li><a href={s.path} data-area={i} class={i ? '' : 'on'}><img src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} /><h3>{s.title}</h3><p>{s.line}</p></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="gana">
+    <div class="wrap">
+      <h2>{T("Lo que cambia cuando la operación se ordena", "What changes when your operation is in order")}</h2>
+      <div class="gana-in">
+        {gains.map(([k, h, t]) => (
+          <article data-boxes>
+            <svg viewBox="0 0 104 108" aria-hidden="true">{forms[k].map(([x, y], i) => <rect width="18" height="18" rx="1.5" class={`b${(i * 2 + k.length) % 4}`} style={`--x:${x}px;--y:${y}px;--mx:${mess[i][0]}px;--my:${mess[i][1]}px;--r:${mess[i][2]}deg;--d:${i * 70}ms`} />)}</svg>
+            <h3>{h}</h3><p>{t}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ant">
+    <div class="wrap">
+      <div class="ant-head"><h2>{T("Almacenes optimizados para la Industria 4.0", "Warehouses optimized for Industry 4.0")}</h2><p>{T("La Industria 4.0 conecta personas, máquinas y procesos mediante la tecnología para lograr empresas más inteligentes y productivas. En un almacén se nota en inventarios al día, recorridos más cortos y decisiones tomadas con datos.", "Industry 4.0 connects people, machines and processes through technology to build smarter, more productive companies. In a warehouse, it shows in up-to-date inventory, shorter trips and data-driven decisions.")}</p></div>
+      <div class="ant-in">
+        <figure class="leaf a" data-reveal><img src="/img/ant-reticula.webp" alt={T("Robots Ant de Almodóvar Consultores desplazándose sobre la retícula de un almacén automatizado", "Almodóvar Consultores Ant robots moving across the grid of an automated warehouse")} loading="lazy" width="1733" height="907" data-par /></figure>
+        <figure class="leaf b" data-reveal><img src="/img/robots.webp" alt={T("Dos robots de almacén con la marca Almodóvar Consultores", "Two Almodóvar Consultores branded warehouse robots")} loading="lazy" width="1120" height="1404" data-par /></figure>
+        <figure class="leaf c" data-reveal><img src="/img/ant.webp" alt={T("Robot Ant visto desde arriba, sobre las celdas de almacenamiento", "Ant robot seen from above, over the storage cells")} loading="lazy" width="1412" height="1114" data-par /></figure>
+        <div class="d"><p>{T("La tecnología rinde cuando el proceso ya está en orden. Por eso empezamos por ahí.", "Technology pays off when the process is already in order. That is why we start there.")}</p><a class="link" href={H('/servicios/optimizacion-de-almacenes')}>{T("Optimización de almacenes", "Warehouse optimization")}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap metodo">
+    <figure class="leaf" data-reveal><img src="/img/patio.webp" alt={T("Vista aérea de un centro de distribución con tráileres estacionados en el patio", "Aerial view of a distribution center with trailers parked in the yard")} loading="lazy" width="1600" height="1066" style="object-position:66% 50%" data-par /></figure>
+    <div>
+      <h2>{T("Ve más allá de tus problemas y conviértelos en soluciones", "See beyond your problems and turn them into solutions")}</h2>
+      <dl>
+        <div><dt>{T("Identifica", "Identify")}</dt><dd>{T("Recorremos la operación contigo y ponemos en claro qué está fallando, cuánto cuesta y por qué sucede.", "We walk the operation with you and make clear what is failing, how much it costs and why it happens.")}</dd></div>
+        <div><dt>{T("Mejora", "Improve")}</dt><dd>{T("Trabajamos con tu equipo soluciones prácticas, empezando por las que dan resultado antes.", "We work with your team on practical solutions, starting with the ones that pay off soonest.")}</dd></div>
+        <div><dt>{T("Controla", "Control")}</dt><dd>{T("Dejamos indicadores, procedimientos y responsables para que lo ganado no se pierda.", "We leave indicators, procedures and owners in place so the gains are not lost.")}</dd></div>
+      </dl>
+      <a class="link" href={H('/nosotros')}>{T("Conoce la firma", "About the firm")}</a>
+    </div>
+  </section>
+  <Cta />
+</Base>
+<script>
+  const viaje = document.getElementById('viaje')!, stage = viaje.querySelector<any>('[data-stage]')!;
+  const rail = viaje.querySelector<HTMLElement>('.rail')!, links = [...rail.querySelectorAll('a')];
+  const flow = [...viaje.querySelectorAll<HTMLElement>('.hero,.stop')];
+  let q = false;
+  const upd = () => {
+    q = false;
+    const y = scrollY + innerHeight * 0.5;
+    let p = 0;
+    const mids = flow.map((e) => e.getBoundingClientRect().top + scrollY + e.offsetHeight / 2);
+    for (let i = 0; i < mids.length - 1; i++) if (y >= mids[i]) p = i + Math.min(1, (y - mids[i]) / (mids[i + 1] - mids[i]));
+    // la cámara descansa en cada parada
+    const k = Math.floor(p), r = p - k, e = Math.min(1, Math.max(0, (r - 0.12) / 0.76));
+    stage.world?.setProgress(k + e);
+    const f = Math.max(0, p - 1) / 3; rail.style.setProperty('--p', String(f)); rail.classList.toggle('show', p > 0.45);
+    links.forEach((a, i) => a.toggleAttribute('data-on', Math.round(p) === i + 1));
+  };
+  const req = () => { if (!q) { q = true; requestAnimationFrame(upd); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); stage.addEventListener('world', upd); upd();
+
+  const view = [...document.querySelectorAll('.areas-view img')], rows = [...document.querySelectorAll<HTMLElement>('[data-area]')];
+  const on = (i: number) => { view.forEach((v, j) => v.classList.toggle('on', i === j)); rows.forEach((v, j) => v.classList.toggle('on', i === j)); };
+  rows.forEach((r, i) => { r.addEventListener('pointerenter', () => on(i)); r.addEventListener('focus', () => on(i)); });
+</script>

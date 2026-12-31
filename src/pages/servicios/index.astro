@@ -1,27 +1,4 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Stage from '../../components/Stage.astro';
-import Cta from '../../components/Cta.astro';
-import { SERVICES, MODES } from '../../data/services.js';
+import V from '../../views/Servicios.astro';
 ---
-<Base title="Servicios" description="Diagnóstico operativo, almacenes, planeación de supply chain, transporte, estandarización y capacitación para empresas.">
-  <section class="page-hero tall">
-    <Stage shots={['almacen']} label="Escena 3D: un montacargas baja una tarima de un rack y la lleva a una banda transportadora." />
-    <div class="wrap"><h1>Seis frentes para poner en orden tu operación</h1><p>Puedes empezar por uno. Casi siempre el diagnóstico dice cuál.</p></div>
-  </section>
-  <section class="wrap serv-grid">
-    {SERVICES.map((s) => (
-      <a href={`/servicios/${s.slug}`} class="serv">
-        <span class="leaf"><img src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} /></span>
-        <h2>{s.title}</h2><p>{s.line}</p>
-      </a>
-    ))}
-  </section>
-  <section class="modos">
-    <div class="wrap modos-in">
-      <div><h2>Cómo podemos trabajar juntos</h2><p>Desde un levantamiento puntual hasta acompañamiento mes con mes. El alcance se define contigo, según el tamaño y el momento de tu empresa.</p><a class="btn" href="/contacto">Pedir una propuesta</a></div>
-      <ul>{MODES.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
-    </div>
-  </section>
-  <Cta title="¿No sabes por cuál empezar?" text="Descríbenos lo que te está quitando tiempo o dinero y te decimos por dónde entraríamos." />
-</Base>
+<V />

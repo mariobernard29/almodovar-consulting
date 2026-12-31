@@ -446,7 +446,7 @@ export function shop() {
   k.box(8, 1.0, 0.18, M.deep, 0, 4.2, 4.56, 0.05);
   for (const x of [-6.9, 6.9]) { k.box(0.8, 0.6, 0.8, M.taupe, x, 0, 5.2, 0.06); k.add(new THREE.IcosahedronGeometry(0.55, 3), M.leaf, x, 1, 5.2); }
   const g = k.build();
-  g.add(decal({ text: 'Tu negocio', font: '600 165px "Poppins"', ratio: 5 }, 0.95, 0, 4.7, 4.68));
+  g.add(decal({ text: document.documentElement.lang === 'en' ? 'Your business' : 'Tu negocio', font: '600 165px "Poppins"', ratio: 5 }, 0.95, 0, 4.7, 4.68));
   return g;
 }
 export function town() {

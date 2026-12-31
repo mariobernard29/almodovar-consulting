@@ -24,3 +24,6 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   const bot = document.querySelector('.cta-bot');
   if (bot) gsap.fromTo(bot, { xPercent: 45 }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: bot.closest('section'), start: 'top 90%', end: 'center 60%', scrub: 0.8 } });
 });
+
+// al cambiar de idioma se conserva lo que venga en la dirección (por ejemplo, el servicio elegido)
+document.querySelectorAll('[data-idioma]').forEach((a) => a.addEventListener('click', () => { a.search = location.search; a.hash = location.hash; }));

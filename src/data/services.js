@@ -1,4 +1,6 @@
-export const SERVICES = [
+import { SERVICES_EN, MODES_EN } from './services.en.js';
+
+const SERVICES = [
   {
     slug: 'diagnostico-operativo', photo: ['reunion', 'Manos de tres personas revisando documentos sobre una mesa', '45% 50%', 1600, 1067], shot: 'patio',
     title: 'Diagnóstico y evaluación operativa',
@@ -79,7 +81,7 @@ export const SERVICES = [
   },
 ];
 
-export const MODES = [
+const MODES = [
   ['Levantamiento de diagnóstico', 'Punto de partida: una lectura completa de tu operación con prioridades claras.'],
   ['Análisis de inventarios y reducción de costos', 'Qué tienes, qué te sobra y qué te está costando mantener.'],
   ['Servicio externo de indicadores y planeación operativa', 'Llevamos tus KPI y tu planeación como si fuéramos parte del equipo.'],
@@ -87,3 +89,11 @@ export const MODES = [
   ['Estandarización y control', 'Procedimientos, responsables y puntos de control.'],
   ['Seguimiento en automatización de procesos de SCM', 'Acompañamiento mientras adoptas herramientas que quitan trabajo manual.'],
 ];
+
+/** Servicios en el idioma pedido. `slug` y `titleEs` siempre van en español (los usa el formulario). */
+export const services = (lang) => SERVICES.map((s, i) => {
+  const { alt, ...en } = SERVICES_EN[i], base = { ...s, slugEn: en.slugEn, titleEs: s.title };
+  if (lang !== 'en') return { ...base, path: `/servicios/${s.slug}` };
+  return { ...base, ...en, photo: [s.photo[0], alt, ...s.photo.slice(2)], path: `/en/services/${en.slugEn}` };
+});
+export const modes = (lang) => (lang === 'en' ? MODES_EN : MODES);

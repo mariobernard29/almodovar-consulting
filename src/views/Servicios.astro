@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
+import Cta from '../components/Cta.astro';
+import { services, modes } from '../data/services.js';
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
+---
+<Base title={T("Servicios", "Services")} description={T("Diagnóstico operativo, almacenes, planeación de supply chain, transporte, estandarización y capacitación para empresas.", "Operational assessment, warehousing, supply chain planning, transportation, standardization and training for companies.")}>
+  <section class="page-hero tall">
+    <Stage shots={['almacen']} label={T("Escena 3D: un montacargas baja una tarima de un rack y la lleva a una banda transportadora.", "3D scene: a forklift lowers a pallet from a rack and takes it to a conveyor belt.")} />
+    <div class="wrap"><h1>{T("Seis frentes para poner en orden tu operación", "Six ways to bring order to your operation")}</h1><p>{T("Puedes empezar por uno. Casi siempre el diagnóstico dice cuál.", "You can start with just one. The assessment almost always tells you which.")}</p></div>
+  </section>
+  <section class="wrap serv-grid">
+    {services(lang).map((s) => (
+      <a href={s.path} class="serv">
+        <span class="leaf"><img src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} /></span>
+        <h2>{s.title}</h2><p>{s.line}</p>
+      </a>
+    ))}
+  </section>
+  <section class="modos">
+    <div class="wrap modos-in">
+      <div><h2>{T("Cómo podemos trabajar juntos", "How we can work together")}</h2><p>{T("Desde un levantamiento puntual hasta acompañamiento mes con mes. El alcance se define contigo, según el tamaño y el momento de tu empresa.", "From a one-time review to month-by-month support. We define the scope with you, based on the size and stage of your company.")}</p><a class="btn" href={H('/contacto')}>{T("Pedir una propuesta", "Request a proposal")}</a></div>
+      <ul>{modes(lang).map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+    </div>
+  </section>
+  <Cta title={T("¿No sabes por cuál empezar?", "Not sure where to start?")} text={T("Descríbenos lo que te está quitando tiempo o dinero y te decimos por dónde entraríamos.", "Tell us what is costing you time or money and we will tell you where we would begin.")} />
+</Base>

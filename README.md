@@ -10,6 +10,9 @@ npm run build    # versión final en dist/
 
 - `src/data/site.js`: teléfono, correo, menú y `FORM_ENDPOINT` (el formulario lo recibe Netlify Forms; el correo de avisos se configura en Netlify).
 - `src/data/services.js`: textos de los servicios.
+- `src/views/`: las páginas, con cada texto en español junto a su traducción (`T('español', 'inglés')`). `src/pages/` solo define las direcciones; el inglés vive en `/en`.
+- `src/data/services.en.js`: textos de los servicios en inglés.
+- `src/data/i18n.js`: qué página corresponde a cuál en cada idioma.
 - `src/scripts/three/`: modelos 3D, animaciones y cámaras.
 - `public/img/`: imágenes optimizadas.
 

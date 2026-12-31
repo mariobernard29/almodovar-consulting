@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { i18n } from '../data/i18n.js';
+const { lang, path, alt, T, H } = i18n(Astro.url);
+---
+<Base title={T("Página no encontrada", "Page not found")} description={T("Esta página no existe.", "This page does not exist.")}><section class="wrap con-hero nf"><h1>{T("Este paquete no llegó", "This package never arrived")}</h1><p>{T("La página que buscas cambió de lugar o ya no existe.", "The page you are looking for has moved or no longer exists.")}</p><a class="btn big" href={H('/')}>{T("Volver al inicio", "Back to home")}</a></section></Base>
