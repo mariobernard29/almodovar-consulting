@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Stage from '../../components/Stage.astro';
+import Cta from '../../components/Cta.astro';
+import { SERVICES } from '../../data/services.js';
+export const getStaticPaths = () => SERVICES.map((s, i) => ({ params: { slug: s.slug }, props: { s, next: SERVICES[(i + 1) % SERVICES.length] } }));
+const { s, next } = Astro.props;
+---
+<Base title={s.title} description={`${s.line} ${s.intro}`.slice(0, 158)}>
+  <section class="page-hero tall">
+    <Stage shots={[s.shot]} label={`Escena 3D que ilustra ${s.title.toLowerCase()}.`} />
+    <div class="wrap"><a class="back" href="/servicios">Servicios</a><h1>{s.title}</h1><p>{s.line}</p></div>
+  </section>
+  <section class="wrap detalle">
+    <div><p class="lead">{s.intro}</p><figure class="leaf foto" data-reveal><img src={`/img/${s.photo[0]}.webp`} alt={s.photo[1]} loading="lazy" data-par /></figure></div>
+    <aside><h2>Te conviene si</h2><ul>{s.signs.map((x) => <li>{x}</li>)}</ul></aside>
+  </section>
+  <section class="wrap trabajo">
+    <h2>Qué trabajamos</h2>
+    <div>{s.work.map(([h, t]) => <article><h3>{h}</h3><p>{t}</p></article>)}</div>
+    <p class="modos-rel"><strong>Se contrata como:</strong> {s.modes.join('; ')}.</p>
+  </section>
+  <a class="siguiente" href={`/servicios/${next.slug}`}><span class="wrap"><small>Siguiente servicio</small><b>{next.title}</b></span><img src={`/img/escena-${next.shot}.webp`} alt="" loading="lazy" width="1600" height="900" /></a>
+  <Cta href={`/contacto?servicio=${s.slug}`} />
+</Base>

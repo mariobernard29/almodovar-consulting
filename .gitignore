@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.env
+
+# Material interno de la marca (incluye precios): no se publica
+RECURSOS MARCA/
+.claude/
+*.log

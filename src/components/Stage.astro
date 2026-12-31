@@ -1,0 +1,25 @@
+---
+// Lienzo 3D. Muestra una captura fija mientras carga (o si el equipo no soporta WebGL).
+const { shots, label } = Astro.props;
+---
+<div class="stage" data-stage={shots.join(',')} role="img" aria-label={label}>
+  <img src={`/img/escena-${shots[0]}.webp`} alt="" width="1600" height="900" fetchpriority="high" />
+  <canvas></canvas>
+</div>
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((el) => {
+    const canvas = el.querySelector('canvas')!;
+    const boot = async () => {
+      try {
+        const { createWorld } = await import('../scripts/three/world.js');
+        const world = await createWorld(canvas, { shots: el.dataset.stage!.split(','), reduced });
+        el.classList.add('is-live');
+        (el as any).world = world;
+        el.dispatchEvent(new CustomEvent('world', { bubbles: true }));
+      } catch (e) { console.warn('Escena 3D no disponible; se muestra la imagen fija.', e); }
+    };
+    // deja pintar primero el texto
+    requestAnimationFrame(() => setTimeout(boot, 60));
+  });
+</script>

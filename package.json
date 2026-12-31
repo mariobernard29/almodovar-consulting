@@ -1,0 +1,20 @@
+{
+  "name": "almodovar-consultores",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/anton": "^6.0.2",
+    "astro": "^7.5.5",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  }
+}

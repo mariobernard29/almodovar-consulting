@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import Logo from '../components/Logo.astro';
+---
+<Base title="Nosotros" description="Firma de consultoría en logística, supply chain y operaciones que impulsa el crecimiento y la rentabilidad de las pymes.">
+  <section class="wrap nos-hero">
+    <h1>Una firma para las empresas que ya crecieron más que sus procesos</h1>
+    <p>Trabajamos en transformar operaciones, impulsar negocios y generar rentabilidad, acompañando a las pymes en la construcción de operaciones eficientes, procesos estandarizados y modelos de gestión que impulsen su crecimiento.</p>
+    <figure class="leaf wide" data-reveal><img src="/img/sesion.webp" alt="Sesión de trabajo alrededor de una mesa con reportes y computadoras" width="1600" height="1066" data-par /></figure>
+  </section>
+  <section class="mv">
+    <div class="wrap mv-in">
+      <article><h2>Nuestra misión</h2><p>Orientar e impulsar el crecimiento y la rentabilidad de las pequeñas y medianas empresas mediante soluciones estratégicas de consultoría en logística, supply chain y operaciones, transformando sus operaciones en modelos de trabajo más eficientes, organizados y competitivos.</p></article>
+      <article><h2>Nuestra visión</h2><p>Ser una firma de consultoría empresarial reconocida por impulsar la transformación y el crecimiento de las pymes, convirtiéndonos en un aliado estratégico para normalizar la optimización de sus procesos y operaciones.</p></article>
+    </div>
+  </section>
+  <section class="wrap valores">
+    <h2>Con qué nos comprometemos</h2>
+    <dl>
+      <div><dt>Compromiso</dt><dd>Nos involucramos con los objetivos de nuestros clientes, con responsabilidad y dedicación, para generar mejoras reales en sus empresas.</dd></div>
+      <div><dt>Integridad</dt><dd>Decimos lo que encontramos, también cuando no es lo que se esperaba escuchar.</dd></div>
+      <div><dt>Excelencia</dt><dd>Enfocamos nuestros esfuerzos en soluciones prácticas, medibles y sostenibles que mejoren la productividad y la rentabilidad.</dd></div>
+    </dl>
+  </section>
+  <section class="wrap dir">
+    <div class="dir-mark"><Logo /></div>
+    <div><h2>Lourdes Almodóvar</h2><p class="rol">Especialista en Supply Chain Management</p><p>Cada proyecto se trabaja de cerca con quien opera la empresa: se revisa en piso, se acuerda con el equipo y se mide después.</p><a class="link" href="/contacto">Escríbenos</a></div>
+    <figure class="leaf" data-reveal><img src="/img/operador.webp" alt="Operador de almacén con chaleco junto a una tarima con cajas" loading="lazy" width="857" height="598" class="der" data-par /></figure>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,55 @@
+---
+import '@fontsource/abril-fatface';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import { SITE, NAV } from '../data/site.js';
+import { SERVICES } from '../data/services.js';
+const { title, description, over = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: logística, almacenes y supply chain para pymes`;
+const url = new URL(path, Astro.site);
+const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: Astro.site, telephone: SITE.phone, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Guadalajara', addressRegion: 'Jalisco', addressCountry: 'MX' }, sameAs: [SITE.instagram] };
+---
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={url} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#dfe8e5" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="es_MX" />
+  <meta property="og:title" content={full} /><meta property="og:description" content={description} />
+  <meta property="og:url" content={url} /><meta property="og:image" content={new URL('/img/og.jpg', Astro.site)} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <header class:list={['top', { over }]}>
+    <a class="brand" href="/" aria-label="Almodóvar Consultores, inicio">
+      <Logo /><span><b>Almodóvar</b><i>Consultores</i></span>
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menú</span><i></i><i></i></button>
+    <nav id="menu" aria-label="Principal">
+      {NAV.map(([t, h]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+      <a class="btn" href="/contacto" aria-current={path === '/contacto' ? 'page' : undefined}>Hablemos</a>
+    </nav>
+  </header>
+  <main id="contenido"><slot /></main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand"><Logo class="foot-logo" /><p>{SITE.tagline}.</p></div>
+      <nav aria-label="Servicios"><h2>Servicios</h2>{SERVICES.map((s) => <a href={`/servicios/${s.slug}`}>{s.title}</a>)}</nav>
+      <nav aria-label="Sitio"><h2>Firma</h2><a href="/nosotros">Nosotros</a><a href="/conceptos">Conceptos</a><a href="/contacto">Contacto</a><a href={SITE.instagram} rel="noopener" target="_blank">Instagram</a></nav>
+      <address><h2>Contacto</h2><a href={SITE.phoneHref}>{SITE.phone}</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a><span>{SITE.city}</span></address>
+    </div>
+    <p class="wrap legal">© {new Date().getFullYear()} {SITE.name}</p>
+  </footer>
+  <script>import '../scripts/site.js';</script>
+</body>
+</html>

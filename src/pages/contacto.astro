@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, FORM_ENDPOINT } from '../data/site.js';
+import { SERVICES } from '../data/services.js';
+---
+<Base title="Contacto" description="Escríbenos o llámanos: +52 668 139 01 01. Almodóvar Consultores, Guadalajara, Jalisco.">
+  <section class="wrap contacto">
+    <div class="con-side">
+      <h1>Platiquemos de tu operación</h1>
+      <p>Cuéntanos qué te preocupa hoy. No hace falta tener los datos listos, para eso estamos.</p>
+      <address>
+        <a href={SITE.phoneHref}><small>Teléfono</small>{SITE.phone}</a>
+        <a href={`mailto:${SITE.email}`}><small>Correo</small>{SITE.email}</a>
+        <a href={SITE.instagram} target="_blank" rel="noopener"><small>Instagram</small>@almodovarconsultores</a>
+        <span><small>Ubicación</small>{SITE.city}</span>
+      </address>
+    </div>
+    <form class="forma" id="contacto-form" novalidate data-endpoint={FORM_ENDPOINT} data-mail={SITE.email}>
+      <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="100" /></div>
+      <div class="f"><label for="empresa">Empresa</label><input id="empresa" name="empresa" autocomplete="organization" required maxlength="120" /></div>
+      <div class="f"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required maxlength="160" /></div>
+      <div class="f"><label for="telefono">Teléfono <i>opcional</i></label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" /></div>
+      <div class="f full"><label for="servicio">¿En qué te ayudamos?</label>
+        <select id="servicio" name="servicio"><option value="Todavía no sé">Todavía no sé por dónde empezar</option>{SERVICES.map((s) => <option value={s.title} data-slug={s.slug}>{s.title}</option>)}</select></div>
+      <div class="f full"><label for="mensaje">Cuéntanos de tu operación</label><textarea id="mensaje" name="mensaje" rows="5" required maxlength="3000"></textarea></div>
+      <div class="hp" aria-hidden="true"><label>No llenar<input name="sitio" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="full send"><button class="btn big" type="submit">Enviar mensaje</button></div>
+      <div class="full estado" role="status" tabindex="-1"></div>
+    </form>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('contacto-form') as HTMLFormElement, out = form.querySelector<HTMLElement>('.estado')!;
+  const slug = new URLSearchParams(location.search).get('servicio');
+  if (slug) { const o = [...form.querySelectorAll<HTMLOptionElement>('option')].find((x) => x.dataset.slug === slug); if (o) o.selected = true; }
+  const fields = [...form.querySelectorAll<HTMLInputElement>('.f input,.f textarea')];
+  const msg: Record<string, string> = { nombre: 'Escribe tu nombre.', empresa: 'Escribe el nombre de tu empresa.', correo: 'Escribe tu correo.', mensaje: 'Cuéntanos brevemente qué necesitas.' };
+  const check = (el: HTMLInputElement) => {
+    let e = '';
+    if (el.required && !el.value.trim()) e = msg[el.name];
+    else if (el.name === 'correo' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) e = 'Revisa el correo: debe verse como nombre@empresa.com.';
+    else if (el.name === 'telefono' && el.value.trim() && el.value.replace(/\D/g, '').length < 10) e = 'El teléfono debe tener al menos 10 dígitos.';
+    let s = el.parentElement!.querySelector<HTMLElement>('.err');
+    if (e && !s) { s = document.createElement('span'); s.className = 'err'; s.id = `${el.id}-err`; el.after(s); }
+    if (s) s.textContent = e;
+    el.setAttribute('aria-invalid', String(!!e)); e ? el.setAttribute('aria-describedby', `${el.id}-err`) : el.removeAttribute('aria-describedby');
+    return !e;
+  };
+  fields.forEach((el) => { el.addEventListener('blur', () => el.value && check(el)); el.addEventListener('input', () => el.getAttribute('aria-invalid') === 'true' && check(el)); });
+  const say = (cls: string, text: string, link?: [string, string]) => {
+    out.className = `full estado ${cls}`; out.replaceChildren(Object.assign(document.createElement('p'), { textContent: text }));
+    if (link) out.append(Object.assign(document.createElement('a'), { className: 'btn', textContent: link[0], href: link[1] })); out.focus();
+  };
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const bad = fields.filter((f) => !check(f)); if (bad.length) { bad[0].focus(); return; }
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>; if (d.sitio) return; delete d.sitio;
+    const body = `Nombre: ${d.nombre}\nEmpresa: ${d.empresa}\nCorreo: ${d.correo}\nTeléfono: ${d.telefono || '-'}\nTema: ${d.servicio}\n\n${d.mensaje}`;
+    const mail = `mailto:${form.dataset.mail}?subject=${encodeURIComponent(`Contacto desde el sitio: ${d.empresa}`)}&body=${encodeURIComponent(body)}`;
+    if (!form.dataset.endpoint) { say('aviso', 'Tu mensaje está listo, pero el envío desde el sitio todavía no está activo. Mándalo desde tu correo; ya va redactado.', ['Abrir en mi correo', mail]); return; }
+    const b = form.querySelector('button')!; b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset(); say('ok', 'Recibimos tu mensaje. Te respondemos al correo que nos dejaste.');
+    } catch { say('aviso', 'No se pudo enviar. Tu mensaje sigue aquí; intenta de nuevo o mándalo desde tu correo.', ['Abrir en mi correo', mail]); }
+    b.disabled = false; b.textContent = 'Enviar mensaje';
+  });
+</script>

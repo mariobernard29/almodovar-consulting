@@ -1,0 +1,5 @@
+---
+import { LOGO_FRAME, LOGO_A, LOGO_W, LOGO_H } from '../data/logo.js';
+const { class: cls } = Astro.props;
+---
+<svg class={cls} viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path class="lf" d={LOGO_FRAME}/><path class="la" d={LOGO_A}/></svg>
