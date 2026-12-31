@@ -8,7 +8,7 @@ npm run dev      # desarrollo en http://localhost:4321
 npm run build    # versión final en dist/
 ```
 
-- `src/data/site.js`: teléfono, correo, menú y `FORM_ENDPOINT` (destino del formulario, pendiente).
+- `src/data/site.js`: teléfono, correo, menú y `FORM_ENDPOINT` (el formulario lo recibe Netlify Forms; el correo de avisos se configura en Netlify).
 - `src/data/services.js`: textos de los servicios.
 - `src/scripts/three/`: modelos 3D, animaciones y cámaras.
 - `public/img/`: imágenes optimizadas.

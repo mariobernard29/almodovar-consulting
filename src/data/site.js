@@ -9,9 +9,10 @@ export const SITE = {
   instagram: 'https://www.instagram.com/almodovarconsultores',
 };
 
-/** PENDIENTE: dirección que recibirá el formulario (recibe un POST con JSON).
- *  Mientras esté vacía, el sitio avisa al visitante y le ofrece mandar el mensaje por correo. */
-export const FORM_ENDPOINT = '';
+/** El formulario lo recibe Netlify Forms (formulario "contacto") y de ahí se avisa por correo.
+ *  El correo que recibe los avisos se cambia en Netlify: Forms > Form notifications.
+ *  Si se deja vacío, el sitio ofrece al visitante mandar el mensaje desde su correo. */
+export const FORM_ENDPOINT = '/';
 
 export const NAV = [
   ['Servicios', '/servicios'],
