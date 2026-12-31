@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { Kit, M, C, mat4, scatter } from './kit.js';
 import * as Mo from './models.js';
-import { uT, weather, makeSky, makeSea } from './surface.js';
+import { uT, weather, cleanCoat, makeSky, makeSea } from './surface.js';
 import { makePipeline } from './pipeline.js';
 import { person, stroll, gulls, tug, flag } from './life.js';
 
@@ -59,7 +59,7 @@ function makeLand() {
 }
 
 export async function createWorld(canvas, { shots = JOURNEY, reduced = false, onReady } = {}) {
-  await Promise.all(['600 40px "Hanken Grotesk Variable"', '400 40px "Abril Fatface"'].map((f) => document.fonts.load(f, 'Almodóvar')));
+  await Promise.all(['600 40px "Hanken Grotesk Variable"', '600 40px "Poppins"'].map((f) => document.fonts.load(f, 'Almodóvar')));
 
   const small = Math.min(innerWidth, innerHeight) < 700;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -191,6 +191,7 @@ export async function createWorld(canvas, { shots = JOURNEY, reduced = false, on
   dot(fk.group, 0.085, -0.75, 2.34, 0.3); dot(cr.group, 0.35, 0, cr.H + 14.8, -5); dot(cr.group, 0.3, 0, cr.H + 4.6, 24);
   const brake = trucks.map((t) => { const m = new THREE.MeshStandardMaterial({ color: 0xb5533f, emissive: 0xff3a1a, emissiveIntensity: 0 }); for (const z of [-0.9, 0.9]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.44), m); b.position.set(-6.21, 0.93, z); t.group.add(b); } return m; });
   birds.traverse((o) => { o.castShadow = o.isMesh; });
+  cleanCoat(boat);
   weather(scene);
 
   scene.traverse((o) => { if (o.isMesh && o !== sky) o.frustumCulled = !o.isInstancedMesh || o.count > 1; });

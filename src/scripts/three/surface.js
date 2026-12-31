@@ -45,12 +45,21 @@ diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.62,.56,.5),st*uW.z*
 float jn=max(jl(vO.x,uP.x),max(jl(vO.y,uP.y),jl(vO.z,uP.z))); diffuseColor.rgb*=1.-.2*jn;`)
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+uW.w*(wn-.5)*1.6,.06,1.);');
 }
-const HULL = { w: [0.15, 0.22, 0.42, 0.3], p: [6, 2.1, 0] }, BOX = { w: [0.2, 0.55, 0.34, 0.35] };
+const BOX = { w: [0.1, 0.55, 0.08, 0.3] };
+/** Deja todo el barco y su carga con pintura limpia, sin desgaste */
+export function cleanCoat(root) {
+  const done = new Map();
+  root.traverse((o) => {
+    const m = o.material; if (!m?.isMeshStandardMaterial || m.map) return;
+    if (!done.has(m)) { const c = m.clone(); delete c.userData.hull; delete c.userData.tint; done.set(m, c); }
+    o.material = done.get(m);
+  });
+}
 /** Aplica desgaste a todos los materiales de la escena, incluidas las copias */
 export function weather(scene) {
   scene.traverse((o) => {
     const m = o.material; if (!m?.isMeshStandardMaterial || m.map || m.userData.wear) return;
-    const w = m.userData.hull ? HULL : m.userData.tint ? BOX : WEAR.get(m); if (!w) return;
+    const w = m.userData.tint ? BOX : WEAR.get(m); if (!w) return;
     m.userData.wear = w; m.onBeforeCompile = hook; m.needsUpdate = true;
   });
 }

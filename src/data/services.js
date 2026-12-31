@@ -1,6 +1,6 @@
 export const SERVICES = [
   {
-    slug: 'diagnostico-operativo', photo: ['sesion', 'Sesión de trabajo alrededor de una mesa con reportes'], shot: 'patio',
+    slug: 'diagnostico-operativo', photo: ['sesion', 'Sesión de trabajo alrededor de una mesa con reportes', '50% 50%', 1600, 1066], shot: 'patio',
     title: 'Diagnóstico y evaluación operativa',
     line: 'Vemos cómo trabaja hoy tu operación y dónde se está yendo el dinero.',
     intro: 'Antes de proponer cambios, recorremos tu operación contigo. Observamos el flujo real de materiales e información, hablamos con quienes lo hacen todos los días y revisamos los datos que ya tienes.',
@@ -13,7 +13,7 @@ export const SERVICES = [
     modes: ['Levantamiento de diagnóstico'],
   },
   {
-    slug: 'optimizacion-de-almacenes', photo: ['operador', 'Operador de almacén con chaleco junto a una tarima con cajas, frente a los racks'], shot: 'montacargas',
+    slug: 'optimizacion-de-almacenes', photo: ['operador', 'Operador de almacén con chaleco junto a una tarima con cajas, frente a los racks', '72% 50%', 857, 598], shot: 'montacargas',
     title: 'Optimización de almacenes',
     line: 'Cada producto en su lugar, y menos recorridos para llegar a él.',
     intro: 'Un almacén lleno no siempre es un almacén que funciona. Revisamos acomodo, recorridos y niveles de inventario para que recibir, guardar y surtir tome menos tiempo y menos espacio.',
@@ -26,7 +26,7 @@ export const SERVICES = [
     modes: ['Análisis de inventarios y reducción de costos', 'Optimización de almacenes y procesos'],
   },
   {
-    slug: 'planeacion-supply-chain', photo: ['contenedores', 'Contenedores azules alineados en un patio'], shot: 'puerto',
+    slug: 'planeacion-supply-chain', photo: ['contenedores', 'Contenedores azules alineados en un patio', '50% 50%', 860, 611], shot: 'puerto',
     title: 'Planeación y control de supply chain',
     line: 'Compras, inventario y demanda trabajando con el mismo plan.',
     intro: 'Cuando compras, ventas y almacén planean por separado, el resultado es faltante de unas cosas y exceso de otras. Conectamos la cadena para comprar lo necesario, en el momento necesario.',
@@ -39,7 +39,7 @@ export const SERVICES = [
     modes: ['Servicio externo de indicadores y planeación operativa', 'Seguimiento en automatización de procesos de SCM'],
   },
   {
-    slug: 'transporte-y-distribucion', photo: ['equipo-patio', 'Dos personas con casco revisan datos en una computadora frente a contenedores'], shot: 'ruta',
+    slug: 'transporte-y-distribucion', photo: ['camion', 'Tráiler con la marca Almodóvar Consultores en carretera', '62% 50%', 1447, 1087], shot: 'ruta',
     title: 'Transporte y distribución',
     line: 'Entregas a tiempo, con unidades que salen bien aprovechadas.',
     intro: 'El transporte suele ser de los gastos más visibles y de los menos medidos. Revisamos rutas, ocupación y tiempos de entrega para que cada viaje tenga sentido.',
@@ -52,7 +52,7 @@ export const SERVICES = [
     modes: ['Levantamiento de diagnóstico', 'Análisis de inventarios y reducción de costos'],
   },
   {
-    slug: 'estandarizacion-y-mejora-continua', photo: ['ant', 'Robot Ant sobre las celdas de un almacén automatizado'], shot: 'banda',
+    slug: 'estandarizacion-y-mejora-continua', photo: ['surtido', 'Persona con casco acomoda una caja en un rack de almacén', '30% 50%', 1600, 900], shot: 'banda',
     title: 'Estandarización y mejora continua',
     line: 'Que el trabajo salga igual de bien sin importar quién esté en turno.',
     intro: 'Documentamos la mejor forma conocida de hacer cada tarea, la probamos con tu equipo y dejamos un método para seguir mejorándola. Con principios Lean y sin burocracia.',
@@ -65,7 +65,7 @@ export const SERVICES = [
     modes: ['Estandarización y control', 'Seguimiento en automatización de procesos de SCM'],
   },
   {
-    slug: 'desarrollo-organizacional-y-capacitacion', photo: ['pizarra', 'Revisión de un plan de trabajo frente a un pizarrón'], shot: 'almacen',
+    slug: 'desarrollo-organizacional-y-capacitacion', photo: ['pizarra', 'Revisión de un plan de trabajo frente a un pizarrón', '50% 45%', 931, 1396], shot: 'almacen',
     title: 'Desarrollo organizacional y capacitación',
     line: 'Un equipo que entiende el proceso y puede sostenerlo.',
     intro: 'Ningún cambio dura si la gente no lo hace suyo. Definimos responsabilidades y capacitamos a tu equipo con ejemplos de su propia operación.',

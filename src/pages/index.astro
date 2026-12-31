@@ -55,9 +55,9 @@ const gains = [
   <section class="wrap areas">
     <header class="sec-head"><h2>En qué te ayudamos</h2><p>Somos una firma que acompaña a pequeñas y medianas empresas a construir operaciones eficientes, procesos estandarizados y modelos de gestión que impulsen su crecimiento.</p></header>
     <div class="areas-in">
-      <div class="areas-view" aria-hidden="true">{SERVICES.map((s, i) => <img class={i ? '' : 'on'} src={`/img/escena-${s.shot}.webp`} alt="" loading="lazy" width="1600" height="900" />)}</div>
+      <div class="areas-view" aria-hidden="true">{SERVICES.map((s, i) => <img class={i ? '' : 'on'} src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} />)}</div>
       <ul class="areas-list">
-        {SERVICES.map((s, i) => <li><a href={`/servicios/${s.slug}`} data-area={i} class={i ? '' : 'on'}><img src={`/img/escena-${s.shot}.webp`} alt="" loading="lazy" width="1600" height="900" /><h3>{s.title}</h3><p>{s.line}</p></a></li>)}
+        {SERVICES.map((s, i) => <li><a href={`/servicios/${s.slug}`} data-area={i} class={i ? '' : 'on'}><img src={`/img/${s.photo[0]}.webp`} alt="" loading="lazy" width={s.photo[3]} height={s.photo[4]} style={`object-position:${s.photo[2]}`} /><h3>{s.title}</h3><p>{s.line}</p></a></li>)}
       </ul>
     </div>
   </section>
