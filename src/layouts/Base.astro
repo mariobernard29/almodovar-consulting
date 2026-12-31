@@ -7,7 +7,7 @@ import { SITE, NAV } from '../data/site.js';
 import { SERVICES } from '../data/services.js';
 const { title, description, over = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: logística, almacenes y supply chain para pymes`;
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: logística, almacenes y supply chain para empresas`;
 const url = new URL(path, Astro.site);
 const ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: SITE.name, url: Astro.site, telephone: SITE.phone, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Guadalajara', addressRegion: 'Jalisco', addressCountry: 'MX' }, sameAs: [SITE.instagram] };
 ---
